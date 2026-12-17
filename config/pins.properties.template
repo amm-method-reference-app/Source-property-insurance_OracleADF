@@ -1,0 +1,5 @@
+# Copy to config\pins.properties (git-ignored) and fill in. Loopback database only; the app refuses non-local URLs.
+db.url=jdbc:oracle:thin:@//localhost:1521/PINSDEMO
+db.user=PINS_DEMO
+# Prefer environment variables PINS_DB_USER / PINS_DB_PASSWORD / PINS_DB_URL; db.password may be left unset here.
+db.password=

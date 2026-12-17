@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="RefundVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT TO_CHAR(refund_id) AS REFUNDID,
+       TO_CHAR(invoice_id) AS INVOICEID,
+       TO_CHAR(amount/100,'FM999999999990.00') AS AMOUNT,
+       reason AS REASON,
+       status AS STATUS
+FROM pins_refund
+WHERE NVL(:Authorized,'N') = 'Y' AND 1 = 1
+ORDER BY refund_id DESC]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="RefundId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="REFUNDID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="InvoiceId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="INVOICEID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Amount" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="AMOUNT" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Reason" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="REASON" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Status" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="STATUS" SQLType="VARCHAR"/>
+</ViewObject>
+

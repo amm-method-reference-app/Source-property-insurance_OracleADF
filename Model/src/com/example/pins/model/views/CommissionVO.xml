@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="CommissionVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT TO_CHAR(commission_id) AS COMMISSIONID,
+       TO_CHAR(policy_id) AS POLICYID,
+       TO_CHAR(agent_id) AS AGENTID,
+       TO_CHAR(amount/100,'FM999999999990.00') AS AMOUNT,
+       status AS STATUS
+FROM pins_commission
+WHERE NVL(:Authorized,'N') = 'Y' AND 1 = 1
+ORDER BY commission_id]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="CommissionId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="COMMISSIONID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="PolicyId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="POLICYID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="AgentId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="AGENTID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Amount" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="AMOUNT" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Status" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="STATUS" SQLType="VARCHAR"/>
+</ViewObject>
+

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="CustomerPropertyVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT TO_CHAR(property_id) AS PROPERTYID,
+       address_line AS ADDRESS,
+       city AS CITY,
+       region_code AS REGION,
+       TO_CHAR(year_built) AS YEARBUILT,
+       construction AS CONSTRUCTION,
+       TO_CHAR(replacement_value/100,'FM999999999990.00') AS REPLACEMENTVALUE,
+       flood_zone AS FLOODZONE
+FROM pins_property
+WHERE NVL(:Authorized,'N') = 'Y' AND customer_id = TO_NUMBER(:CustomerId)
+ORDER BY property_id]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <Variable Name="CustomerId" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="PropertyId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="PROPERTYID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Address" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="ADDRESS" SQLType="VARCHAR"/>
+  <ViewAttribute Name="City" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="CITY" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Region" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="REGION" SQLType="VARCHAR"/>
+  <ViewAttribute Name="YearBuilt" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="YEARBUILT" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Construction" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="CONSTRUCTION" SQLType="VARCHAR"/>
+  <ViewAttribute Name="ReplacementValue" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="REPLACEMENTVALUE" SQLType="VARCHAR"/>
+  <ViewAttribute Name="FloodZone" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="FLOODZONE" SQLType="VARCHAR"/>
+</ViewObject>
+

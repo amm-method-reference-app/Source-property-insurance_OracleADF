@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="DashboardKpiVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT TO_CHAR((SELECT COUNT(*) FROM pins_policy WHERE status = 'ACTIVE')) AS ACTIVEPOLICIES,
+       TO_CHAR((SELECT COUNT(*) FROM pins_policy WHERE status = 'REFERRED')) AS REFERREDPOLICIES,
+       TO_CHAR((SELECT COUNT(*) FROM pins_claim WHERE status IN ('OPEN','INVESTIGATE'))) AS OPENCLAIMS,
+       TO_CHAR((SELECT COUNT(*) FROM pins_invoice WHERE status = 'OVERDUE')) AS OVERDUEINVOICES,
+       TO_CHAR((SELECT COUNT(*) FROM pins_task WHERE done_flag = 'N')) AS OPENTASKS
+FROM dual
+WHERE NVL(:Authorized,'N') = 'Y' AND 1 = 1
+ORDER BY 1]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="ActivePolicies" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="ACTIVEPOLICIES" SQLType="VARCHAR"/>
+  <ViewAttribute Name="ReferredPolicies" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="REFERREDPOLICIES" SQLType="VARCHAR"/>
+  <ViewAttribute Name="OpenClaims" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="OPENCLAIMS" SQLType="VARCHAR"/>
+  <ViewAttribute Name="OverdueInvoices" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="OVERDUEINVOICES" SQLType="VARCHAR"/>
+  <ViewAttribute Name="OpenTasks" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="OPENTASKS" SQLType="VARCHAR"/>
+</ViewObject>
+

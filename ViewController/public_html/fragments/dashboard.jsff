@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<jsp:root xmlns:jsp="http://java.sun.com/JSP/Page" version="2.1" xmlns:f="http://java.sun.com/jsf/core" xmlns:af="http://xmlns.oracle.com/adf/faces/rich">
+  <af:panelGroupLayout layout="vertical" id="root">
+    <af:outputText value="Dashboard" inlineStyle="font-size:large;font-weight:bold" id="title"/>
+      <af:panelGroupLayout layout="vertical" id="g1">
+        <af:panelHeader text="Key figures" id="h2">
+          <af:panelGroupLayout layout="horizontal" id="p3">
+            <af:button text="Refresh" actionListener="#{bindings.loadDashboard.execute}" disabled="#{!bindings.loadDashboard.enabled}" id="b4"/>
+          </af:panelGroupLayout>
+          <af:outputText value="Counts" inlineStyle="font-weight:bold" id="x5"/>
+          <af:table value="#{bindings.DashboardKpiVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t6">
+            <af:column headerText="ActivePolicies" id="k7"><af:outputText value="#{row.ActivePolicies}" id="v8"/></af:column>
+            <af:column headerText="ReferredPolicies" id="k9"><af:outputText value="#{row.ReferredPolicies}" id="v10"/></af:column>
+            <af:column headerText="OpenClaims" id="k11"><af:outputText value="#{row.OpenClaims}" id="v12"/></af:column>
+            <af:column headerText="OverdueInvoices" id="k13"><af:outputText value="#{row.OverdueInvoices}" id="v14"/></af:column>
+            <af:column headerText="OpenTasks" id="k15"><af:outputText value="#{row.OpenTasks}" id="v16"/></af:column>
+          </af:table>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g17">
+        <af:panelHeader text="Open tasks" id="h18">
+          <af:panelFormLayout id="f19">
+            <af:inputText label="Task id" value="#{pageFlowScope.form.values['taskId']}" columns="40" id="i20"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p21">
+            <af:button text="Complete task" actionListener="#{bindings.completeTask.execute}" disabled="#{!bindings.completeTask.enabled}" id="b22"/>
+          </af:panelGroupLayout>
+          <af:table value="#{bindings.TaskVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t23">
+            <af:column headerText="TaskId" id="k24"><af:outputText value="#{row.TaskId}" id="v25"/></af:column>
+            <af:column headerText="Title" id="k26"><af:outputText value="#{row.Title}" id="v27"/></af:column>
+            <af:column headerText="PolicyId" id="k28"><af:outputText value="#{row.PolicyId}" id="v29"/></af:column>
+            <af:column headerText="DueDate" id="k30"><af:outputText value="#{row.DueDate}" id="v31"/></af:column>
+          </af:table>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g32">
+        <af:panelHeader text="My notifications" id="h33">
+          <af:panelFormLayout id="f34">
+            <af:inputText label="Notification id" value="#{pageFlowScope.form.values['notificationId']}" columns="40" id="i35"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p36">
+            <af:button text="Mark read" actionListener="#{bindings.markNotificationRead.execute}" disabled="#{!bindings.markNotificationRead.enabled}" id="b37"/>
+          </af:panelGroupLayout>
+          <af:table value="#{bindings.NotificationVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t38">
+            <af:column headerText="NotifId" id="k39"><af:outputText value="#{row.NotifId}" id="v40"/></af:column>
+            <af:column headerText="Message" id="k41"><af:outputText value="#{row.Message}" id="v42"/></af:column>
+          </af:table>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+  </af:panelGroupLayout>
+</jsp:root>

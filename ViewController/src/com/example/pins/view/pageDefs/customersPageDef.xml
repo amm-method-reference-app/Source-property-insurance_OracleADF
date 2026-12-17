@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<pageDefinition xmlns="http://xmlns.oracle.com/adfm/uimodel" version="12.1.3.0.0" id="customersPageDef" Package="com.example.pins.view.pageDefs">
+  <parameters/>
+  <executables>
+    <variableIterator id="variables"/>
+    <iterator Binds="CustomerPolicyVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="CustomerPolicyVO1Iterator"/>
+    <iterator Binds="CustomerPropertyVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="CustomerPropertyVO1Iterator"/>
+    <iterator Binds="CustomerSearchVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="CustomerSearchVO1Iterator"/>
+  </executables>
+  <bindings>
+    <methodAction id="addProperty" RequiresUpdateModel="true" Action="invokeMethod" MethodName="addProperty" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="customerId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;customerId&apos;]}"/>
+      <NamedData NDName="address" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;address&apos;]}"/>
+      <NamedData NDName="city" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;city&apos;]}"/>
+      <NamedData NDName="region" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;region&apos;]}"/>
+      <NamedData NDName="yearBuilt" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;yearBuilt&apos;]}"/>
+      <NamedData NDName="construction" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;construction&apos;]}"/>
+      <NamedData NDName="replacementValue" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;replacementValue&apos;]}"/>
+      <NamedData NDName="floodZone" NDType="java.lang.Boolean" NDValue="#{pageFlowScope.form.values[&apos;floodZone&apos;]}"/>
+    </methodAction>
+    <methodAction id="createCustomer" RequiresUpdateModel="true" Action="invokeMethod" MethodName="createCustomer" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="name" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;name&apos;]}"/>
+      <NamedData NDName="email" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;email&apos;]}"/>
+      <NamedData NDName="phone" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;phone&apos;]}"/>
+      <NamedData NDName="dob" NDType="java.util.Date" NDValue="#{pageFlowScope.form.values[&apos;dob&apos;]}"/>
+    </methodAction>
+    <methodAction id="loadCustomerDetails" RequiresUpdateModel="true" Action="invokeMethod" MethodName="loadCustomerDetails" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="customerId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;customerId&apos;]}"/>
+    </methodAction>
+    <methodAction id="searchCustomers" RequiresUpdateModel="true" Action="invokeMethod" MethodName="searchCustomers" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="searchText" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;searchText&apos;]}"/>
+    </methodAction>
+    <methodAction id="updateCustomer" RequiresUpdateModel="true" Action="invokeMethod" MethodName="updateCustomer" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="customerId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;customerId&apos;]}"/>
+      <NamedData NDName="email" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;email&apos;]}"/>
+      <NamedData NDName="phone" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;phone&apos;]}"/>
+    </methodAction>
+    <tree IterBinding="CustomerSearchVO1Iterator" id="CustomerSearchVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.CustomerSearchVO" Name="CustomerSearchVO10">
+        <AttrNames>
+          <Item Value="CustomerId"/>
+          <Item Value="CustomerRef"/>
+          <Item Value="FullName"/>
+          <Item Value="Email"/>
+          <Item Value="Phone"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="CustomerPropertyVO1Iterator" id="CustomerPropertyVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.CustomerPropertyVO" Name="CustomerPropertyVO10">
+        <AttrNames>
+          <Item Value="PropertyId"/>
+          <Item Value="Address"/>
+          <Item Value="City"/>
+          <Item Value="Region"/>
+          <Item Value="YearBuilt"/>
+          <Item Value="Construction"/>
+          <Item Value="ReplacementValue"/>
+          <Item Value="FloodZone"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="CustomerPolicyVO1Iterator" id="CustomerPolicyVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.CustomerPolicyVO" Name="CustomerPolicyVO10">
+        <AttrNames>
+          <Item Value="PolicyId"/>
+          <Item Value="PolicyNo"/>
+          <Item Value="Status"/>
+          <Item Value="SumInsured"/>
+          <Item Value="Premium"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+  </bindings>
+</pageDefinition>

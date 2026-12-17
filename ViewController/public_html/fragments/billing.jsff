@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<jsp:root xmlns:jsp="http://java.sun.com/JSP/Page" version="2.1" xmlns:f="http://java.sun.com/jsf/core" xmlns:af="http://xmlns.oracle.com/adf/faces/rich">
+  <af:panelGroupLayout layout="vertical" rendered="#{sessionBean.canBilling}" id="root">
+    <af:outputText value="Billing, refunds and commissions" inlineStyle="font-size:large;font-weight:bold" id="title"/>
+      <af:panelGroupLayout layout="vertical" id="g1">
+        <af:panelHeader text="Invoices" id="h2">
+          <af:panelFormLayout id="f3">
+            <af:selectOneChoice label="Status" value="#{pageFlowScope.form.values['status']}" unselectedLabel="(none)" id="s4">
+              <af:selectItem label="OPEN" value="OPEN" id="o5"/>
+              <af:selectItem label="PAID" value="PAID" id="o6"/>
+              <af:selectItem label="OVERDUE" value="OVERDUE" id="o7"/>
+            </af:selectOneChoice>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p8">
+            <af:button text="Search" actionListener="#{bindings.searchInvoices.execute}" disabled="#{!bindings.searchInvoices.enabled}" id="b9"/>
+          </af:panelGroupLayout>
+          <af:table value="#{bindings.InvoiceSearchVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t10">
+            <af:column headerText="InvoiceId" id="k11"><af:outputText value="#{row.InvoiceId}" id="v12"/></af:column>
+            <af:column headerText="PolicyId" id="k13"><af:outputText value="#{row.PolicyId}" id="v14"/></af:column>
+            <af:column headerText="AmountDue" id="k15"><af:outputText value="#{row.AmountDue}" id="v16"/></af:column>
+            <af:column headerText="AmountPaid" id="k17"><af:outputText value="#{row.AmountPaid}" id="v18"/></af:column>
+            <af:column headerText="DueDate" id="k19"><af:outputText value="#{row.DueDate}" id="v20"/></af:column>
+            <af:column headerText="Status" id="k21"><af:outputText value="#{row.Status}" id="v22"/></af:column>
+          </af:table>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g23">
+        <af:panelHeader text="Record payment" id="h24">
+          <af:panelFormLayout id="f25">
+            <af:inputText label="Invoice id" value="#{pageFlowScope.form.values['invoiceId']}" columns="40" id="i26"/>
+            <af:inputText label="Amount" value="#{pageFlowScope.form.values['payAmount']}" columns="40" id="i27"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p28">
+            <af:button text="Record payment" actionListener="#{bindings.payInvoice.execute}" disabled="#{!bindings.payInvoice.enabled}" id="b29"/>
+          </af:panelGroupLayout>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g30">
+        <af:panelHeader text="Payment plan" id="h31">
+          <af:panelFormLayout id="f32">
+            <af:inputText label="Invoice id" value="#{pageFlowScope.form.values['planInvoiceId']}" columns="40" id="i33"/>
+            <af:inputText label="Installments (2-12)" value="#{pageFlowScope.form.values['installments']}" columns="40" id="i34"/>
+            <af:inputText label="Plan id (to view)" value="#{pageFlowScope.form.values['planId']}" columns="40" id="i35"/>
+            <af:inputText label="Installment id (to pay)" value="#{pageFlowScope.form.values['installmentId']}" columns="40" id="i36"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p37">
+            <af:button text="Create plan" actionListener="#{bindings.createPlan.execute}" disabled="#{!bindings.createPlan.enabled}" id="b38"/>
+            <af:button text="Show installments" actionListener="#{bindings.loadInstallments.execute}" disabled="#{!bindings.loadInstallments.enabled}" id="b39"/>
+            <af:button text="Pay installment" actionListener="#{bindings.payInstallment.execute}" disabled="#{!bindings.payInstallment.enabled}" id="b40"/>
+          </af:panelGroupLayout>
+          <af:table value="#{bindings.InstallmentVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t41">
+            <af:column headerText="InstId" id="k42"><af:outputText value="#{row.InstId}" id="v43"/></af:column>
+            <af:column headerText="SeqNo" id="k44"><af:outputText value="#{row.SeqNo}" id="v45"/></af:column>
+            <af:column headerText="Amount" id="k46"><af:outputText value="#{row.Amount}" id="v47"/></af:column>
+            <af:column headerText="DueDate" id="k48"><af:outputText value="#{row.DueDate}" id="v49"/></af:column>
+            <af:column headerText="Paid" id="k50"><af:outputText value="#{row.Paid}" id="v51"/></af:column>
+          </af:table>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g52">
+        <af:panelHeader text="Refunds (a different user must approve)" id="h53">
+          <af:panelFormLayout id="f54">
+            <af:inputText label="Invoice id" value="#{pageFlowScope.form.values['refundInvoiceId']}" columns="40" id="i55"/>
+            <af:inputText label="Amount" value="#{pageFlowScope.form.values['refundAmount']}" columns="40" id="i56"/>
+            <af:inputText label="Reason" value="#{pageFlowScope.form.values['refundReason']}" columns="40" id="i57"/>
+            <af:inputText label="Refund id (to decide)" value="#{pageFlowScope.form.values['refundId']}" columns="40" id="i58"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p59">
+            <af:button text="Load refunds" actionListener="#{bindings.loadRefunds.execute}" disabled="#{!bindings.loadRefunds.enabled}" id="b60"/>
+            <af:button text="Request refund" actionListener="#{bindings.requestRefund.execute}" disabled="#{!bindings.requestRefund.enabled}" id="b61"/>
+            <af:button text="Approve" actionListener="#{bindings.approveRefund.execute}" disabled="#{!bindings.approveRefund.enabled}" rendered="#{sessionBean.canRefundApprove}" id="b62"/>
+            <af:button text="Reject" actionListener="#{bindings.rejectRefund.execute}" disabled="#{!bindings.rejectRefund.enabled}" rendered="#{sessionBean.canRefundApprove}" id="b63"/>
+          </af:panelGroupLayout>
+          <af:table value="#{bindings.RefundVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t64">
+            <af:column headerText="RefundId" id="k65"><af:outputText value="#{row.RefundId}" id="v66"/></af:column>
+            <af:column headerText="InvoiceId" id="k67"><af:outputText value="#{row.InvoiceId}" id="v68"/></af:column>
+            <af:column headerText="Amount" id="k69"><af:outputText value="#{row.Amount}" id="v70"/></af:column>
+            <af:column headerText="Reason" id="k71"><af:outputText value="#{row.Reason}" id="v72"/></af:column>
+            <af:column headerText="Status" id="k73"><af:outputText value="#{row.Status}" id="v74"/></af:column>
+          </af:table>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g75">
+        <af:panelHeader text="Commissions" id="h76">
+          <af:panelFormLayout id="f77">
+            <af:inputText label="Commission id" value="#{pageFlowScope.form.values['commissionId']}" columns="40" id="i78"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p79">
+            <af:button text="Load commissions" actionListener="#{bindings.loadCommissions.execute}" disabled="#{!bindings.loadCommissions.enabled}" id="b80"/>
+            <af:button text="Accrue for active policies" actionListener="#{bindings.accrueCommissions.execute}" disabled="#{!bindings.accrueCommissions.enabled}" id="b81"/>
+            <af:button text="Mark paid" actionListener="#{bindings.payCommission.execute}" disabled="#{!bindings.payCommission.enabled}" id="b82"/>
+          </af:panelGroupLayout>
+          <af:table value="#{bindings.CommissionVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t83">
+            <af:column headerText="CommissionId" id="k84"><af:outputText value="#{row.CommissionId}" id="v85"/></af:column>
+            <af:column headerText="PolicyId" id="k86"><af:outputText value="#{row.PolicyId}" id="v87"/></af:column>
+            <af:column headerText="AgentId" id="k88"><af:outputText value="#{row.AgentId}" id="v89"/></af:column>
+            <af:column headerText="Amount" id="k90"><af:outputText value="#{row.Amount}" id="v91"/></af:column>
+            <af:column headerText="Status" id="k92"><af:outputText value="#{row.Status}" id="v93"/></af:column>
+          </af:table>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+  </af:panelGroupLayout>
+</jsp:root>

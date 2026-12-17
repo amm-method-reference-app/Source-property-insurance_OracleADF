@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<pageDefinition xmlns="http://xmlns.oracle.com/adfm/uimodel" version="12.1.3.0.0" id="ledgerPageDef" Package="com.example.pins.view.pageDefs">
+  <parameters/>
+  <executables>
+    <variableIterator id="variables"/>
+    <iterator Binds="LedgerBalanceVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="LedgerBalanceVO1Iterator"/>
+    <iterator Binds="LedgerEntryVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="LedgerEntryVO1Iterator"/>
+    <invokeAction Binds="loadTrialBalance" id="invoke_loadTrialBalance" Refresh="always"/>
+  </executables>
+  <bindings>
+    <methodAction id="loadLedgerEntries" RequiresUpdateModel="true" Action="invokeMethod" MethodName="loadLedgerEntries" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="refType" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;refType&apos;]}"/>
+      <NamedData NDName="refId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;refId&apos;]}"/>
+    </methodAction>
+    <methodAction id="loadTrialBalance" RequiresUpdateModel="true" Action="invokeMethod" MethodName="loadTrialBalance" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+    </methodAction>
+    <tree IterBinding="LedgerBalanceVO1Iterator" id="LedgerBalanceVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.LedgerBalanceVO" Name="LedgerBalanceVO10">
+        <AttrNames>
+          <Item Value="Account"/>
+          <Item Value="Debits"/>
+          <Item Value="Credits"/>
+          <Item Value="Balance"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="LedgerEntryVO1Iterator" id="LedgerEntryVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.LedgerEntryVO" Name="LedgerEntryVO10">
+        <AttrNames>
+          <Item Value="JournalId"/>
+          <Item Value="Account"/>
+          <Item Value="Debit"/>
+          <Item Value="Credit"/>
+          <Item Value="Memo"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+  </bindings>
+</pageDefinition>

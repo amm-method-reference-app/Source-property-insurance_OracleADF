@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="ClaimSearchVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT TO_CHAR(claim_id) AS CLAIMID,
+       claim_no AS CLAIMNO,
+       TO_CHAR(policy_id) AS POLICYID,
+       status AS STATUS,
+       TO_CHAR(reserve_amt/100,'FM999999999990.00') AS RESERVE,
+       TO_CHAR(paid_amt/100,'FM999999999990.00') AS PAID,
+       fraud_flag AS FRAUD
+FROM pins_claim
+WHERE NVL(:Authorized,'N') = 'Y' AND (:Status IS NULL OR status = :Status) AND (:FraudOnly = 'N' OR fraud_flag = 'Y')
+ORDER BY claim_id]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <Variable Name="Status" Kind="where" Type="java.lang.String"/>
+  <Variable Name="FraudOnly" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="ClaimId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="CLAIMID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="ClaimNo" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="CLAIMNO" SQLType="VARCHAR"/>
+  <ViewAttribute Name="PolicyId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="POLICYID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Status" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="STATUS" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Reserve" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="RESERVE" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Paid" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="PAID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Fraud" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="FRAUD" SQLType="VARCHAR"/>
+</ViewObject>
+

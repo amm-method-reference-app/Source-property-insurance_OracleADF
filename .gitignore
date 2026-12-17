@@ -1,0 +1,27 @@
+# credentials / local config - NEVER commit
+config/pins.properties
+*.env
+.env*
+
+# build output and binaries
+build/
+lib/
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+
+# JDeveloper / WebLogic generated
+classes/
+deploy/
+system*/
+.data/
+*.log
+*.ldb
+*.tmp
+.adf/**/tmp/
+
+# Python caches
+__pycache__/
+*.pyc

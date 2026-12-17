@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="LetterVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT TO_CHAR(corr_id) AS CORRID,
+       template_code AS TEMPLATECODE,
+       rendered AS RENDERED
+FROM pins_correspondence
+WHERE NVL(:Authorized,'N') = 'Y' AND policy_id = TO_NUMBER(:PolicyId)
+ORDER BY corr_id]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <Variable Name="PolicyId" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="CorrId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="CORRID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="TemplateCode" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="TEMPLATECODE" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Rendered" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="RENDERED" SQLType="VARCHAR"/>
+</ViewObject>
+

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="UserVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT TO_CHAR(user_id) AS USERID,
+       username AS USERNAME,
+       role_code AS ROLE,
+       active_flag AS ACTIVE,
+       TO_CHAR(failed_logins) AS FAILEDLOGINS
+FROM pins_user
+WHERE NVL(:Authorized,'N') = 'Y' AND 1 = 1
+ORDER BY user_id]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="UserId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="USERID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Username" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="USERNAME" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Role" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="ROLE" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Active" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="ACTIVE" SQLType="VARCHAR"/>
+  <ViewAttribute Name="FailedLogins" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="FAILEDLOGINS" SQLType="VARCHAR"/>
+</ViewObject>
+

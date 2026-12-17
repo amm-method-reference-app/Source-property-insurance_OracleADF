@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="NotificationVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT TO_CHAR(notif_id) AS NOTIFID,
+       message AS MESSAGE
+FROM pins_notification
+WHERE NVL(:Authorized,'N') = 'Y' AND user_id = TO_NUMBER(:UserId) AND read_flag = 'N'
+ORDER BY notif_id DESC]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <Variable Name="UserId" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="NotifId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="NOTIFID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Message" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="MESSAGE" SQLType="VARCHAR"/>
+</ViewObject>
+

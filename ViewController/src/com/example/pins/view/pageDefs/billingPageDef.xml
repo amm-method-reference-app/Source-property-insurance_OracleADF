@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<pageDefinition xmlns="http://xmlns.oracle.com/adfm/uimodel" version="12.1.3.0.0" id="billingPageDef" Package="com.example.pins.view.pageDefs">
+  <parameters/>
+  <executables>
+    <variableIterator id="variables"/>
+    <iterator Binds="CommissionVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="CommissionVO1Iterator"/>
+    <iterator Binds="InstallmentVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="InstallmentVO1Iterator"/>
+    <iterator Binds="InvoiceSearchVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="InvoiceSearchVO1Iterator"/>
+    <iterator Binds="RefundVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="RefundVO1Iterator"/>
+  </executables>
+  <bindings>
+    <methodAction id="accrueCommissions" RequiresUpdateModel="true" Action="invokeMethod" MethodName="accrueCommissions" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+    </methodAction>
+    <methodAction id="approveRefund" RequiresUpdateModel="true" Action="invokeMethod" MethodName="decideRefund" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="refundId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;refundId&apos;]}"/>
+      <NamedData NDName="approve" NDType="java.lang.Boolean" NDValue="true"/>
+    </methodAction>
+    <methodAction id="createPlan" RequiresUpdateModel="true" Action="invokeMethod" MethodName="createPlan" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="invoiceId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;planInvoiceId&apos;]}"/>
+      <NamedData NDName="installments" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;installments&apos;]}"/>
+    </methodAction>
+    <methodAction id="loadCommissions" RequiresUpdateModel="true" Action="invokeMethod" MethodName="loadCommissions" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+    </methodAction>
+    <methodAction id="loadInstallments" RequiresUpdateModel="true" Action="invokeMethod" MethodName="loadInstallments" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="planId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;planId&apos;]}"/>
+    </methodAction>
+    <methodAction id="loadRefunds" RequiresUpdateModel="true" Action="invokeMethod" MethodName="loadRefunds" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+    </methodAction>
+    <methodAction id="payCommission" RequiresUpdateModel="true" Action="invokeMethod" MethodName="payCommission" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="commissionId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;commissionId&apos;]}"/>
+    </methodAction>
+    <methodAction id="payInstallment" RequiresUpdateModel="true" Action="invokeMethod" MethodName="payInstallment" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="installmentId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;installmentId&apos;]}"/>
+    </methodAction>
+    <methodAction id="payInvoice" RequiresUpdateModel="true" Action="invokeMethod" MethodName="payInvoice" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="invoiceId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;invoiceId&apos;]}"/>
+      <NamedData NDName="amount" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;payAmount&apos;]}"/>
+    </methodAction>
+    <methodAction id="rejectRefund" RequiresUpdateModel="true" Action="invokeMethod" MethodName="decideRefund" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="refundId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;refundId&apos;]}"/>
+      <NamedData NDName="approve" NDType="java.lang.Boolean" NDValue="false"/>
+    </methodAction>
+    <methodAction id="requestRefund" RequiresUpdateModel="true" Action="invokeMethod" MethodName="requestRefund" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="invoiceId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;refundInvoiceId&apos;]}"/>
+      <NamedData NDName="amount" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;refundAmount&apos;]}"/>
+      <NamedData NDName="note" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;refundReason&apos;]}"/>
+    </methodAction>
+    <methodAction id="searchInvoices" RequiresUpdateModel="true" Action="invokeMethod" MethodName="searchInvoices" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="status" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;status&apos;]}"/>
+    </methodAction>
+    <tree IterBinding="InvoiceSearchVO1Iterator" id="InvoiceSearchVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.InvoiceSearchVO" Name="InvoiceSearchVO10">
+        <AttrNames>
+          <Item Value="InvoiceId"/>
+          <Item Value="PolicyId"/>
+          <Item Value="AmountDue"/>
+          <Item Value="AmountPaid"/>
+          <Item Value="DueDate"/>
+          <Item Value="Status"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="InstallmentVO1Iterator" id="InstallmentVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.InstallmentVO" Name="InstallmentVO10">
+        <AttrNames>
+          <Item Value="InstId"/>
+          <Item Value="SeqNo"/>
+          <Item Value="Amount"/>
+          <Item Value="DueDate"/>
+          <Item Value="Paid"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="RefundVO1Iterator" id="RefundVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.RefundVO" Name="RefundVO10">
+        <AttrNames>
+          <Item Value="RefundId"/>
+          <Item Value="InvoiceId"/>
+          <Item Value="Amount"/>
+          <Item Value="Reason"/>
+          <Item Value="Status"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="CommissionVO1Iterator" id="CommissionVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.CommissionVO" Name="CommissionVO10">
+        <AttrNames>
+          <Item Value="CommissionId"/>
+          <Item Value="PolicyId"/>
+          <Item Value="AgentId"/>
+          <Item Value="Amount"/>
+          <Item Value="Status"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+  </bindings>
+</pageDefinition>

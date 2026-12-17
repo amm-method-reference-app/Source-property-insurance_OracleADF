@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="MoratoriumVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT TO_CHAR(moratorium_id) AS MORATORIUMID,
+       region_code AS REGION,
+       TO_CHAR(start_date,'YYYY-MM-DD') AS STARTDATE,
+       TO_CHAR(end_date,'YYYY-MM-DD') AS ENDDATE,
+       reason AS REASON
+FROM pins_moratorium
+WHERE NVL(:Authorized,'N') = 'Y' AND 1 = 1
+ORDER BY moratorium_id]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="MoratoriumId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="MORATORIUMID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Region" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="REGION" SQLType="VARCHAR"/>
+  <ViewAttribute Name="StartDate" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="STARTDATE" SQLType="VARCHAR"/>
+  <ViewAttribute Name="EndDate" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="ENDDATE" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Reason" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="REASON" SQLType="VARCHAR"/>
+</ViewObject>
+

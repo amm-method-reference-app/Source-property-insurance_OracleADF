@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="PolicyEventVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT event_type AS EVENTTYPE,
+       NVL(detail,' ') AS DETAIL,
+       TO_CHAR(event_at,'YYYY-MM-DD HH24:MI:SS') AS EVENTAT
+FROM pins_policy_event
+WHERE NVL(:Authorized,'N') = 'Y' AND policy_id = TO_NUMBER(:PolicyId)
+ORDER BY event_id]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <Variable Name="PolicyId" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="EventType" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="EVENTTYPE" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Detail" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="DETAIL" SQLType="VARCHAR"/>
+  <ViewAttribute Name="EventAt" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="EVENTAT" SQLType="VARCHAR"/>
+</ViewObject>
+

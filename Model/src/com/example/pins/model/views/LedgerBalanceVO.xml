@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="LedgerBalanceVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT account AS ACCOUNT,
+       TO_CHAR(SUM(debit)/100,'FM999999999990.00') AS DEBITS,
+       TO_CHAR(SUM(credit)/100,'FM999999999990.00') AS CREDITS,
+       TO_CHAR((CASE WHEN account IN ('CASH','PREMIUM_RECEIVABLE','CLAIMS_PAID','COMMISSION_EXPENSE','CEDED_PREMIUM_EXPENSE') THEN SUM(debit)-SUM(credit) ELSE SUM(credit)-SUM(debit) END)/100,'FM999999999990.00') AS BALANCE
+FROM pins_ledger
+WHERE NVL(:Authorized,'N') = 'Y'
+GROUP BY account
+ORDER BY account]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="Account" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="ACCOUNT" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Debits" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="DEBITS" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Credits" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="CREDITS" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Balance" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="BALANCE" SQLType="VARCHAR"/>
+</ViewObject>
+

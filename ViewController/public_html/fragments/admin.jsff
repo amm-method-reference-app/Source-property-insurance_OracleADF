@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<jsp:root xmlns:jsp="http://java.sun.com/JSP/Page" version="2.1" xmlns:f="http://java.sun.com/jsf/core" xmlns:af="http://xmlns.oracle.com/adf/faces/rich">
+  <af:panelGroupLayout layout="vertical" rendered="#{sessionBean.admin}" id="root">
+    <af:outputText value="Administration, jobs, audit and reports" inlineStyle="font-size:large;font-weight:bold" id="title"/>
+      <af:panelGroupLayout layout="vertical" id="g1">
+        <af:panelHeader text="Users, permissions and settings" id="h2">
+          <af:panelGroupLayout layout="horizontal" id="p3">
+            <af:button text="Refresh" actionListener="#{bindings.loadAdmin.execute}" disabled="#{!bindings.loadAdmin.enabled}" id="b4"/>
+          </af:panelGroupLayout>
+          <af:outputText value="Users" inlineStyle="font-weight:bold" id="x5"/>
+          <af:table value="#{bindings.UserVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t6">
+            <af:column headerText="UserId" id="k7"><af:outputText value="#{row.UserId}" id="v8"/></af:column>
+            <af:column headerText="Username" id="k9"><af:outputText value="#{row.Username}" id="v10"/></af:column>
+            <af:column headerText="Role" id="k11"><af:outputText value="#{row.Role}" id="v12"/></af:column>
+            <af:column headerText="Active" id="k13"><af:outputText value="#{row.Active}" id="v14"/></af:column>
+            <af:column headerText="FailedLogins" id="k15"><af:outputText value="#{row.FailedLogins}" id="v16"/></af:column>
+          </af:table>
+          <af:outputText value="Role permissions" inlineStyle="font-weight:bold" id="x17"/>
+          <af:table value="#{bindings.RolePermissionVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t18">
+            <af:column headerText="Role" id="k19"><af:outputText value="#{row.Role}" id="v20"/></af:column>
+            <af:column headerText="Permission" id="k21"><af:outputText value="#{row.Permission}" id="v22"/></af:column>
+          </af:table>
+          <af:outputText value="Settings" inlineStyle="font-weight:bold" id="x23"/>
+          <af:table value="#{bindings.ConfigVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t24">
+            <af:column headerText="CfgKey" id="k25"><af:outputText value="#{row.CfgKey}" id="v26"/></af:column>
+            <af:column headerText="CfgValue" id="k27"><af:outputText value="#{row.CfgValue}" id="v28"/></af:column>
+          </af:table>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g29">
+        <af:panelHeader text="Create user (set a password afterwards)" id="h30">
+          <af:panelFormLayout id="f31">
+            <af:inputText label="User name" value="#{pageFlowScope.form.values['username']}" columns="40" id="i32"/>
+            <af:selectOneChoice label="Role" value="#{pageFlowScope.form.values['role']}" unselectedLabel="(none)" id="s33">
+              <af:selectItem label="ADMIN" value="ADMIN" id="o34"/>
+              <af:selectItem label="UNDERWRITER" value="UNDERWRITER" id="o35"/>
+              <af:selectItem label="ADJUSTER" value="ADJUSTER" id="o36"/>
+              <af:selectItem label="BILLING" value="BILLING" id="o37"/>
+              <af:selectItem label="AGENT" value="AGENT" id="o38"/>
+            </af:selectOneChoice>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p39">
+            <af:button text="Create user" actionListener="#{bindings.createUser.execute}" disabled="#{!bindings.createUser.enabled}" id="b40"/>
+          </af:panelGroupLayout>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g41">
+        <af:panelHeader text="Activate or deactivate" id="h42">
+          <af:panelFormLayout id="f43">
+            <af:inputText label="User id" value="#{pageFlowScope.form.values['userId']}" columns="40" id="i44"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p45">
+            <af:button text="Activate" actionListener="#{bindings.activateUser.execute}" disabled="#{!bindings.activateUser.enabled}" id="b46"/>
+            <af:button text="Deactivate" actionListener="#{bindings.deactivateUser.execute}" disabled="#{!bindings.deactivateUser.enabled}" id="b47"/>
+          </af:panelGroupLayout>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g48">
+        <af:panelHeader text="Change a setting" id="h49">
+          <af:panelFormLayout id="f50">
+            <af:inputText label="Key" value="#{pageFlowScope.form.values['cfgKey']}" columns="40" id="i51"/>
+            <af:inputText label="Value" value="#{pageFlowScope.form.values['cfgValue']}" columns="40" id="i52"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p53">
+            <af:button text="Save setting" actionListener="#{bindings.saveConfig.execute}" disabled="#{!bindings.saveConfig.enabled}" id="b54"/>
+          </af:panelGroupLayout>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g55">
+        <af:panelHeader text="Passwords" id="h56">
+          <af:panelFormLayout id="f57">
+            <af:inputText label="My current password" value="#{pageFlowScope.form.values['oldPassword']}" secret="true" columns="30" id="i58"/>
+            <af:inputText label="My new password" value="#{pageFlowScope.form.values['changeNewPassword']}" secret="true" columns="30" id="i59"/>
+            <af:inputText label="User id (admin reset)" value="#{pageFlowScope.form.values['resetUserId']}" columns="40" id="i60"/>
+            <af:inputText label="New password for that user" value="#{pageFlowScope.form.values['newPassword']}" secret="true" columns="30" id="i61"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p62">
+            <af:button text="Change my password" actionListener="#{bindings.changePassword.execute}" disabled="#{!bindings.changePassword.enabled}" id="b63"/>
+            <af:button text="Reset user password" actionListener="#{bindings.resetPassword.execute}" disabled="#{!bindings.resetPassword.enabled}" id="b64"/>
+          </af:panelGroupLayout>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g65">
+        <af:panelHeader text="Batch jobs" id="h66">
+          <af:panelFormLayout id="f67">
+            <af:selectOneChoice label="Job" value="#{pageFlowScope.form.values['jobName']}" unselectedLabel="(none)" id="s68">
+              <af:selectItem label="EXPIRE_POLICIES" value="EXPIRE_POLICIES" id="o69"/>
+              <af:selectItem label="MARK_OVERDUE" value="MARK_OVERDUE" id="o70"/>
+              <af:selectItem label="RENEWAL_QUOTES" value="RENEWAL_QUOTES" id="o71"/>
+              <af:selectItem label="FRAUD_SCAN" value="FRAUD_SCAN" id="o72"/>
+              <af:selectItem label="RESERVE_SWEEP" value="RESERVE_SWEEP" id="o73"/>
+              <af:selectItem label="LEDGER_CHECK" value="LEDGER_CHECK" id="o74"/>
+            </af:selectOneChoice>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p75">
+            <af:button text="Run job" actionListener="#{bindings.runJob.execute}" disabled="#{!bindings.runJob.enabled}" id="b76"/>
+            <af:button text="Show history" actionListener="#{bindings.loadJobRuns.execute}" disabled="#{!bindings.loadJobRuns.enabled}" id="b77"/>
+          </af:panelGroupLayout>
+          <af:table value="#{bindings.JobRunVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t78">
+            <af:column headerText="RunId" id="k79"><af:outputText value="#{row.RunId}" id="v80"/></af:column>
+            <af:column headerText="JobName" id="k81"><af:outputText value="#{row.JobName}" id="v82"/></af:column>
+            <af:column headerText="Status" id="k83"><af:outputText value="#{row.Status}" id="v84"/></af:column>
+            <af:column headerText="RowsAffected" id="k85"><af:outputText value="#{row.RowsAffected}" id="v86"/></af:column>
+            <af:column headerText="Message" id="k87"><af:outputText value="#{row.Message}" id="v88"/></af:column>
+          </af:table>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g89">
+        <af:panelHeader text="Audit search" id="h90">
+          <af:panelFormLayout id="f91">
+            <af:inputText label="Entity" value="#{pageFlowScope.form.values['entity']}" columns="40" id="i92"/>
+            <af:inputText label="Outcome" value="#{pageFlowScope.form.values['outcome']}" columns="40" id="i93"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p94">
+            <af:button text="Search audit" actionListener="#{bindings.searchAudit.execute}" disabled="#{!bindings.searchAudit.enabled}" id="b95"/>
+          </af:panelGroupLayout>
+          <af:table value="#{bindings.AuditVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t96">
+            <af:column headerText="AuditId" id="k97"><af:outputText value="#{row.AuditId}" id="v98"/></af:column>
+            <af:column headerText="Entity" id="k99"><af:outputText value="#{row.Entity}" id="v100"/></af:column>
+            <af:column headerText="EntityId" id="k101"><af:outputText value="#{row.EntityId}" id="v102"/></af:column>
+            <af:column headerText="Action" id="k103"><af:outputText value="#{row.Action}" id="v104"/></af:column>
+            <af:column headerText="Outcome" id="k105"><af:outputText value="#{row.Outcome}" id="v106"/></af:column>
+            <af:column headerText="Detail" id="k107"><af:outputText value="#{row.Detail}" id="v108"/></af:column>
+            <af:column headerText="At" id="k109"><af:outputText value="#{row.At}" id="v110"/></af:column>
+          </af:table>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g111">
+        <af:panelHeader text="CSV reports" id="h112">
+          <af:panelGroupLayout layout="horizontal" id="p113">
+            <af:button text="Download POLICIES (CSV)" destination="/report?name=POLICIES" targetFrame="_blank" id="b114"/>
+            <af:button text="Download CLAIMS (CSV)" destination="/report?name=CLAIMS" targetFrame="_blank" id="b115"/>
+            <af:button text="Download BILLING (CSV)" destination="/report?name=BILLING" targetFrame="_blank" id="b116"/>
+            <af:button text="Download JOBS (CSV)" destination="/report?name=JOBS" targetFrame="_blank" id="b117"/>
+          </af:panelGroupLayout>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+  </af:panelGroupLayout>
+</jsp:root>

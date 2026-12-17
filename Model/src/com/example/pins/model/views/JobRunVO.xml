@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="JobRunVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT TO_CHAR(run_id) AS RUNID,
+       job_name AS JOBNAME,
+       status AS STATUS,
+       TO_CHAR(rows_affected) AS ROWSAFFECTED,
+       NVL(message,' ') AS MESSAGE
+FROM pins_job_run
+WHERE NVL(:Authorized,'N') = 'Y' AND 1 = 1
+ORDER BY run_id DESC]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="RunId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="RUNID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="JobName" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="JOBNAME" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Status" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="STATUS" SQLType="VARCHAR"/>
+  <ViewAttribute Name="RowsAffected" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="ROWSAFFECTED" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Message" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="MESSAGE" SQLType="VARCHAR"/>
+</ViewObject>
+

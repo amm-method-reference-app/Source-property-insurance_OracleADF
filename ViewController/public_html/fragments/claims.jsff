@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<jsp:root xmlns:jsp="http://java.sun.com/JSP/Page" version="2.1" xmlns:f="http://java.sun.com/jsf/core" xmlns:af="http://xmlns.oracle.com/adf/faces/rich">
+  <af:panelGroupLayout layout="vertical" rendered="#{sessionBean.canClaims}" id="root">
+    <af:outputText value="Claims and recoveries" inlineStyle="font-size:large;font-weight:bold" id="title"/>
+      <af:panelGroupLayout layout="vertical" id="g1">
+        <af:panelHeader text="Search" id="h2">
+          <af:panelFormLayout id="f3">
+            <af:selectOneChoice label="Status" value="#{pageFlowScope.form.values['status']}" unselectedLabel="(none)" id="s4">
+              <af:selectItem label="OPEN" value="OPEN" id="o5"/>
+              <af:selectItem label="INVESTIGATE" value="INVESTIGATE" id="o6"/>
+              <af:selectItem label="SETTLED" value="SETTLED" id="o7"/>
+              <af:selectItem label="CLOSED" value="CLOSED" id="o8"/>
+              <af:selectItem label="DENIED" value="DENIED" id="o9"/>
+            </af:selectOneChoice>
+            <af:selectBooleanCheckbox label="Fraud flagged only" value="#{pageFlowScope.form.values['fraudOnly']}" id="c10"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p11">
+            <af:button text="Search" actionListener="#{bindings.searchClaims.execute}" disabled="#{!bindings.searchClaims.enabled}" id="b12"/>
+          </af:panelGroupLayout>
+          <af:table value="#{bindings.ClaimSearchVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t13">
+            <af:column headerText="ClaimId" id="k14"><af:outputText value="#{row.ClaimId}" id="v15"/></af:column>
+            <af:column headerText="ClaimNo" id="k16"><af:outputText value="#{row.ClaimNo}" id="v17"/></af:column>
+            <af:column headerText="PolicyId" id="k18"><af:outputText value="#{row.PolicyId}" id="v19"/></af:column>
+            <af:column headerText="Status" id="k20"><af:outputText value="#{row.Status}" id="v21"/></af:column>
+            <af:column headerText="Reserve" id="k22"><af:outputText value="#{row.Reserve}" id="v23"/></af:column>
+            <af:column headerText="Paid" id="k24"><af:outputText value="#{row.Paid}" id="v25"/></af:column>
+            <af:column headerText="Fraud" id="k26"><af:outputText value="#{row.Fraud}" id="v27"/></af:column>
+          </af:table>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g28">
+        <af:panelHeader text="First notice of loss" id="h29">
+          <af:panelFormLayout id="f30">
+            <af:inputText label="Policy id" value="#{pageFlowScope.form.values['policyId']}" columns="40" id="i31"/>
+            <af:inputDate label="Loss date" value="#{pageFlowScope.form.values['lossDate']}" id="d32"/>
+            <af:inputText label="Description" value="#{pageFlowScope.form.values['description']}" columns="40" id="i33"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p34">
+            <af:button text="Lodge claim" actionListener="#{bindings.lodgeClaim.execute}" disabled="#{!bindings.lodgeClaim.enabled}" id="b35"/>
+          </af:panelGroupLayout>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g36">
+        <af:panelHeader text="Claim actions" id="h37">
+          <af:panelFormLayout id="f38">
+            <af:inputText label="Claim id" value="#{pageFlowScope.form.values['claimId']}" columns="40" id="i39"/>
+            <af:inputText label="Adjuster user id" value="#{pageFlowScope.form.values['adjusterId']}" columns="40" id="i40"/>
+            <af:inputText label="Reserve" value="#{pageFlowScope.form.values['reserve']}" columns="40" id="i41"/>
+            <af:inputText label="Payment amount" value="#{pageFlowScope.form.values['amount']}" columns="40" id="i42"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p43">
+            <af:button text="Assign" actionListener="#{bindings.assignClaim.execute}" disabled="#{!bindings.assignClaim.enabled}" id="b44"/>
+            <af:button text="Set reserve" actionListener="#{bindings.setReserve.execute}" disabled="#{!bindings.setReserve.enabled}" id="b45"/>
+            <af:button text="Pay" actionListener="#{bindings.payClaim.execute}" disabled="#{!bindings.payClaim.enabled}" id="b46"/>
+            <af:button text="Settle" actionListener="#{bindings.settleClaim.execute}" disabled="#{!bindings.settleClaim.enabled}" id="b47"/>
+            <af:button text="Deny" actionListener="#{bindings.denyClaim.execute}" disabled="#{!bindings.denyClaim.enabled}" id="b48"/>
+            <af:button text="Close" actionListener="#{bindings.closeClaim.execute}" disabled="#{!bindings.closeClaim.enabled}" id="b49"/>
+            <af:button text="Flag for fraud review" actionListener="#{bindings.flagFraud.execute}" disabled="#{!bindings.flagFraud.enabled}" id="b50"/>
+          </af:panelGroupLayout>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g51">
+        <af:panelHeader text="Subrogation and salvage recoveries" id="h52">
+          <af:panelFormLayout id="f53">
+            <af:inputText label="Claim id" value="#{pageFlowScope.form.values['recoveryClaimId']}" columns="40" id="i54"/>
+            <af:selectOneChoice label="Kind" value="#{pageFlowScope.form.values['kind']}" unselectedLabel="(none)" id="s55">
+              <af:selectItem label="SUBROGATION" value="SUBROGATION" id="o56"/>
+              <af:selectItem label="SALVAGE" value="SALVAGE" id="o57"/>
+            </af:selectOneChoice>
+            <af:inputText label="Expected amount" value="#{pageFlowScope.form.values['recoveryExpected']}" columns="40" id="i58"/>
+            <af:inputText label="Recovery id" value="#{pageFlowScope.form.values['recoveryId']}" columns="40" id="i59"/>
+            <af:inputText label="Amount received" value="#{pageFlowScope.form.values['recoveryReceipt']}" columns="40" id="i60"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p61">
+            <af:button text="Load recoveries" actionListener="#{bindings.loadRecoveries.execute}" disabled="#{!bindings.loadRecoveries.enabled}" id="b62"/>
+            <af:button text="Open recovery" actionListener="#{bindings.openRecovery.execute}" disabled="#{!bindings.openRecovery.enabled}" id="b63"/>
+            <af:button text="Record receipt" actionListener="#{bindings.receiveRecovery.execute}" disabled="#{!bindings.receiveRecovery.enabled}" id="b64"/>
+          </af:panelGroupLayout>
+          <af:table value="#{bindings.RecoveryVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t65">
+            <af:column headerText="RecoveryId" id="k66"><af:outputText value="#{row.RecoveryId}" id="v67"/></af:column>
+            <af:column headerText="ClaimId" id="k68"><af:outputText value="#{row.ClaimId}" id="v69"/></af:column>
+            <af:column headerText="Kind" id="k70"><af:outputText value="#{row.Kind}" id="v71"/></af:column>
+            <af:column headerText="Expected" id="k72"><af:outputText value="#{row.Expected}" id="v73"/></af:column>
+            <af:column headerText="Received" id="k74"><af:outputText value="#{row.Received}" id="v75"/></af:column>
+            <af:column headerText="Status" id="k76"><af:outputText value="#{row.Status}" id="v77"/></af:column>
+          </af:table>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+  </af:panelGroupLayout>
+</jsp:root>

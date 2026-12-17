@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<pageDefinition xmlns="http://xmlns.oracle.com/adfm/uimodel" version="12.1.3.0.0" id="adminPageDef" Package="com.example.pins.view.pageDefs">
+  <parameters/>
+  <executables>
+    <variableIterator id="variables"/>
+    <iterator Binds="AuditVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="AuditVO1Iterator"/>
+    <iterator Binds="ConfigVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="ConfigVO1Iterator"/>
+    <iterator Binds="JobRunVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="JobRunVO1Iterator"/>
+    <iterator Binds="RolePermissionVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="RolePermissionVO1Iterator"/>
+    <iterator Binds="UserVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="UserVO1Iterator"/>
+    <invokeAction Binds="loadAdmin" id="invoke_loadAdmin" Refresh="always"/>
+    <invokeAction Binds="loadJobRuns" id="invoke_loadJobRuns" Refresh="always"/>
+  </executables>
+  <bindings>
+    <methodAction id="activateUser" RequiresUpdateModel="true" Action="invokeMethod" MethodName="setUserActive" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="userId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;userId&apos;]}"/>
+      <NamedData NDName="active" NDType="java.lang.Boolean" NDValue="true"/>
+    </methodAction>
+    <methodAction id="changePassword" RequiresUpdateModel="true" Action="invokeMethod" MethodName="changePassword" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="oldPassword" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;oldPassword&apos;]}"/>
+      <NamedData NDName="newPassword" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;changeNewPassword&apos;]}"/>
+    </methodAction>
+    <methodAction id="createUser" RequiresUpdateModel="true" Action="invokeMethod" MethodName="createUser" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="username" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;username&apos;]}"/>
+      <NamedData NDName="role" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;role&apos;]}"/>
+    </methodAction>
+    <methodAction id="deactivateUser" RequiresUpdateModel="true" Action="invokeMethod" MethodName="setUserActive" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="userId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;userId&apos;]}"/>
+      <NamedData NDName="active" NDType="java.lang.Boolean" NDValue="false"/>
+    </methodAction>
+    <methodAction id="loadAdmin" RequiresUpdateModel="true" Action="invokeMethod" MethodName="loadAdmin" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+    </methodAction>
+    <methodAction id="loadJobRuns" RequiresUpdateModel="true" Action="invokeMethod" MethodName="loadJobRuns" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+    </methodAction>
+    <methodAction id="resetPassword" RequiresUpdateModel="true" Action="invokeMethod" MethodName="resetPassword" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="userId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;resetUserId&apos;]}"/>
+      <NamedData NDName="newPassword" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;newPassword&apos;]}"/>
+    </methodAction>
+    <methodAction id="runJob" RequiresUpdateModel="true" Action="invokeMethod" MethodName="runJob" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="jobName" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;jobName&apos;]}"/>
+    </methodAction>
+    <methodAction id="saveConfig" RequiresUpdateModel="true" Action="invokeMethod" MethodName="saveConfig" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="cfgKey" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;cfgKey&apos;]}"/>
+      <NamedData NDName="cfgValue" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;cfgValue&apos;]}"/>
+    </methodAction>
+    <methodAction id="searchAudit" RequiresUpdateModel="true" Action="invokeMethod" MethodName="searchAudit" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="entity" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;entity&apos;]}"/>
+      <NamedData NDName="outcome" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;outcome&apos;]}"/>
+    </methodAction>
+    <tree IterBinding="UserVO1Iterator" id="UserVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.UserVO" Name="UserVO10">
+        <AttrNames>
+          <Item Value="UserId"/>
+          <Item Value="Username"/>
+          <Item Value="Role"/>
+          <Item Value="Active"/>
+          <Item Value="FailedLogins"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="RolePermissionVO1Iterator" id="RolePermissionVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.RolePermissionVO" Name="RolePermissionVO10">
+        <AttrNames>
+          <Item Value="Role"/>
+          <Item Value="Permission"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="ConfigVO1Iterator" id="ConfigVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.ConfigVO" Name="ConfigVO10">
+        <AttrNames>
+          <Item Value="CfgKey"/>
+          <Item Value="CfgValue"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="JobRunVO1Iterator" id="JobRunVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.JobRunVO" Name="JobRunVO10">
+        <AttrNames>
+          <Item Value="RunId"/>
+          <Item Value="JobName"/>
+          <Item Value="Status"/>
+          <Item Value="RowsAffected"/>
+          <Item Value="Message"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="AuditVO1Iterator" id="AuditVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.AuditVO" Name="AuditVO10">
+        <AttrNames>
+          <Item Value="AuditId"/>
+          <Item Value="Entity"/>
+          <Item Value="EntityId"/>
+          <Item Value="Action"/>
+          <Item Value="Outcome"/>
+          <Item Value="Detail"/>
+          <Item Value="At"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+  </bindings>
+</pageDefinition>

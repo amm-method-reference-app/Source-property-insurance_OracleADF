@@ -1,0 +1,12 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<!-- UNVERIFIED JDeveloper project file. Source roots: src (Java + BC4J metadata), adfmsrc (adfm.xml), test (JUnit). -->
+<jpr:project xmlns:jpr="http://xmlns.oracle.com/ide/project" version="12.1.3.0.0">
+  <hash n="oracle.jdeveloper.model.JProjectContent">
+    <list n="javaContentSet"><url path="src/"/><url path="adfmsrc/"/></list>
+    <list n="testContentSet"><url path="test/"/></list>
+  </hash>
+  <hash n="oracle.jdeveloper.model.JProjectLibraries">
+    <list n="libraries"><value v="ADF Model Runtime"/><value v="BC4J Runtime"/><value v="Oracle JDBC"/><value v="JUnit 4"/></list>
+  </hash>
+  <hash n="oracle.jdeveloper.model.JProjectSettings"><value n="sourceLevel" v="1.7"/><value n="targetLevel" v="1.7"/></hash>
+</jpr:project>

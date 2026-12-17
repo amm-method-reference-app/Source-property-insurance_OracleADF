@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="CustomerSearchVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT TO_CHAR(customer_id) AS CUSTOMERID,
+       customer_ref AS CUSTOMERREF,
+       full_name AS FULLNAME,
+       NVL(email,' ') AS EMAIL,
+       NVL(phone,' ') AS PHONE
+FROM pins_customer
+WHERE NVL(:Authorized,'N') = 'Y' AND (:SearchText IS NULL OR UPPER(full_name) LIKE '%'||UPPER(:SearchText)||'%' OR customer_ref = :SearchText)
+ORDER BY customer_id]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <Variable Name="SearchText" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="CustomerId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="CUSTOMERID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="CustomerRef" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="CUSTOMERREF" SQLType="VARCHAR"/>
+  <ViewAttribute Name="FullName" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="FULLNAME" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Email" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="EMAIL" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Phone" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="PHONE" SQLType="VARCHAR"/>
+</ViewObject>
+

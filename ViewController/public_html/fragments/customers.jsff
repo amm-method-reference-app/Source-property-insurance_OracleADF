@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<jsp:root xmlns:jsp="http://java.sun.com/JSP/Page" version="2.1" xmlns:f="http://java.sun.com/jsf/core" xmlns:af="http://xmlns.oracle.com/adf/faces/rich">
+  <af:panelGroupLayout layout="vertical" id="root">
+    <af:outputText value="Customers and properties" inlineStyle="font-size:large;font-weight:bold" id="title"/>
+      <af:panelGroupLayout layout="vertical" id="g1">
+        <af:panelHeader text="Search" id="h2">
+          <af:panelFormLayout id="f3">
+            <af:inputText label="Name or customer ref" value="#{pageFlowScope.form.values['searchText']}" columns="40" id="i4"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p5">
+            <af:button text="Search" actionListener="#{bindings.searchCustomers.execute}" disabled="#{!bindings.searchCustomers.enabled}" id="b6"/>
+          </af:panelGroupLayout>
+          <af:table value="#{bindings.CustomerSearchVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t7">
+            <af:column headerText="CustomerId" id="k8"><af:outputText value="#{row.CustomerId}" id="v9"/></af:column>
+            <af:column headerText="CustomerRef" id="k10"><af:outputText value="#{row.CustomerRef}" id="v11"/></af:column>
+            <af:column headerText="FullName" id="k12"><af:outputText value="#{row.FullName}" id="v13"/></af:column>
+            <af:column headerText="Email" id="k14"><af:outputText value="#{row.Email}" id="v15"/></af:column>
+            <af:column headerText="Phone" id="k16"><af:outputText value="#{row.Phone}" id="v17"/></af:column>
+          </af:table>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" rendered="#{sessionBean.canCustomerWrite}" id="g18">
+        <af:panelHeader text="New customer" id="h19">
+          <af:panelFormLayout id="f20">
+            <af:inputText label="Full name" value="#{pageFlowScope.form.values['name']}" columns="40" id="i21"/>
+            <af:inputText label="Email" value="#{pageFlowScope.form.values['email']}" columns="40" id="i22"/>
+            <af:inputText label="Phone" value="#{pageFlowScope.form.values['phone']}" columns="40" id="i23"/>
+            <af:inputDate label="Date of birth" value="#{pageFlowScope.form.values['dob']}" id="d24"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p25">
+            <af:button text="Create customer" actionListener="#{bindings.createCustomer.execute}" disabled="#{!bindings.createCustomer.enabled}" id="b26"/>
+          </af:panelGroupLayout>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" rendered="#{sessionBean.canCustomerWrite}" id="g27">
+        <af:panelHeader text="Edit contact details" id="h28">
+          <af:panelFormLayout id="f29">
+            <af:inputText label="Customer id" value="#{pageFlowScope.form.values['customerId']}" columns="40" id="i30"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p31">
+            <af:button text="Update email and phone (uses the fields above)" actionListener="#{bindings.updateCustomer.execute}" disabled="#{!bindings.updateCustomer.enabled}" id="b32"/>
+          </af:panelGroupLayout>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" rendered="#{sessionBean.canCustomerWrite}" id="g33">
+        <af:panelHeader text="Add property" id="h34">
+          <af:panelFormLayout id="f35">
+            <af:inputText label="Address" value="#{pageFlowScope.form.values['address']}" columns="40" id="i36"/>
+            <af:inputText label="City" value="#{pageFlowScope.form.values['city']}" columns="40" id="i37"/>
+            <af:inputText label="Region (e.g. EX0)" value="#{pageFlowScope.form.values['region']}" columns="40" id="i38"/>
+            <af:inputText label="Year built" value="#{pageFlowScope.form.values['yearBuilt']}" columns="40" id="i39"/>
+            <af:selectOneChoice label="Construction" value="#{pageFlowScope.form.values['construction']}" unselectedLabel="(none)" id="s40">
+              <af:selectItem label="WOOD" value="WOOD" id="o41"/>
+              <af:selectItem label="BRICK" value="BRICK" id="o42"/>
+              <af:selectItem label="CONCRETE" value="CONCRETE" id="o43"/>
+              <af:selectItem label="STEEL" value="STEEL" id="o44"/>
+            </af:selectOneChoice>
+            <af:inputText label="Replacement value" value="#{pageFlowScope.form.values['replacementValue']}" columns="40" id="i45"/>
+            <af:selectBooleanCheckbox label="Flood zone" value="#{pageFlowScope.form.values['floodZone']}" id="c46"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p47">
+            <af:button text="Add property (customer id above)" actionListener="#{bindings.addProperty.execute}" disabled="#{!bindings.addProperty.enabled}" id="b48"/>
+          </af:panelGroupLayout>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g49">
+        <af:panelHeader text="Customer details (customer id above)" id="h50">
+          <af:panelGroupLayout layout="horizontal" id="p51">
+            <af:button text="Show properties and policies" actionListener="#{bindings.loadCustomerDetails.execute}" disabled="#{!bindings.loadCustomerDetails.enabled}" id="b52"/>
+          </af:panelGroupLayout>
+          <af:outputText value="Properties" inlineStyle="font-weight:bold" id="x53"/>
+          <af:table value="#{bindings.CustomerPropertyVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t54">
+            <af:column headerText="PropertyId" id="k55"><af:outputText value="#{row.PropertyId}" id="v56"/></af:column>
+            <af:column headerText="Address" id="k57"><af:outputText value="#{row.Address}" id="v58"/></af:column>
+            <af:column headerText="City" id="k59"><af:outputText value="#{row.City}" id="v60"/></af:column>
+            <af:column headerText="Region" id="k61"><af:outputText value="#{row.Region}" id="v62"/></af:column>
+            <af:column headerText="YearBuilt" id="k63"><af:outputText value="#{row.YearBuilt}" id="v64"/></af:column>
+            <af:column headerText="Construction" id="k65"><af:outputText value="#{row.Construction}" id="v66"/></af:column>
+            <af:column headerText="ReplacementValue" id="k67"><af:outputText value="#{row.ReplacementValue}" id="v68"/></af:column>
+            <af:column headerText="FloodZone" id="k69"><af:outputText value="#{row.FloodZone}" id="v70"/></af:column>
+          </af:table>
+          <af:outputText value="Policies" inlineStyle="font-weight:bold" id="x71"/>
+          <af:table value="#{bindings.CustomerPolicyVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t72">
+            <af:column headerText="PolicyId" id="k73"><af:outputText value="#{row.PolicyId}" id="v74"/></af:column>
+            <af:column headerText="PolicyNo" id="k75"><af:outputText value="#{row.PolicyNo}" id="v76"/></af:column>
+            <af:column headerText="Status" id="k77"><af:outputText value="#{row.Status}" id="v78"/></af:column>
+            <af:column headerText="SumInsured" id="k79"><af:outputText value="#{row.SumInsured}" id="v80"/></af:column>
+            <af:column headerText="Premium" id="k81"><af:outputText value="#{row.Premium}" id="v82"/></af:column>
+          </af:table>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+  </af:panelGroupLayout>
+</jsp:root>

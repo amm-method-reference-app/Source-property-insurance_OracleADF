@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<pageDefinition xmlns="http://xmlns.oracle.com/adfm/uimodel" version="12.1.3.0.0" id="policiesPageDef" Package="com.example.pins.view.pageDefs">
+  <parameters/>
+  <executables>
+    <variableIterator id="variables"/>
+    <iterator Binds="DocumentVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="DocumentVO1Iterator"/>
+    <iterator Binds="LetterVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="LetterVO1Iterator"/>
+    <iterator Binds="PolicyEventVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="PolicyEventVO1Iterator"/>
+    <iterator Binds="PolicySearchVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="PolicySearchVO1Iterator"/>
+  </executables>
+  <bindings>
+    <methodAction id="activatePolicy" RequiresUpdateModel="true" Action="invokeMethod" MethodName="activatePolicy" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="policyId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;policyId&apos;]}"/>
+    </methodAction>
+    <methodAction id="approveReferral" RequiresUpdateModel="true" Action="invokeMethod" MethodName="decideReferral" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="policyId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;policyId&apos;]}"/>
+      <NamedData NDName="approve" NDType="java.lang.Boolean" NDValue="true"/>
+      <NamedData NDName="note" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;note&apos;]}"/>
+    </methodAction>
+    <methodAction id="bindPolicy" RequiresUpdateModel="true" Action="invokeMethod" MethodName="bindPolicy" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="policyId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;policyId&apos;]}"/>
+    </methodAction>
+    <methodAction id="cancelPolicy" RequiresUpdateModel="true" Action="invokeMethod" MethodName="cancelPolicy" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="policyId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;policyId&apos;]}"/>
+      <NamedData NDName="note" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;note&apos;]}"/>
+    </methodAction>
+    <methodAction id="declineReferral" RequiresUpdateModel="true" Action="invokeMethod" MethodName="decideReferral" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="policyId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;policyId&apos;]}"/>
+      <NamedData NDName="approve" NDType="java.lang.Boolean" NDValue="false"/>
+      <NamedData NDName="note" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;note&apos;]}"/>
+    </methodAction>
+    <methodAction id="endorsePolicy" RequiresUpdateModel="true" Action="invokeMethod" MethodName="endorsePolicy" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="policyId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;policyId&apos;]}"/>
+      <NamedData NDName="newSumInsured" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;newSumInsured&apos;]}"/>
+    </methodAction>
+    <methodAction id="generateLetter" RequiresUpdateModel="true" Action="invokeMethod" MethodName="generateLetter" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="policyId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;policyId&apos;]}"/>
+      <NamedData NDName="templateCode" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;templateCode&apos;]}"/>
+    </methodAction>
+    <methodAction id="loadPolicyDetails" RequiresUpdateModel="true" Action="invokeMethod" MethodName="loadPolicyDetails" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="policyId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;policyId&apos;]}"/>
+    </methodAction>
+    <methodAction id="quote" RequiresUpdateModel="true" Action="invokeMethod" MethodName="quote" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="propertyId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;propertyId&apos;]}"/>
+      <NamedData NDName="sumInsured" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;sumInsured&apos;]}"/>
+      <NamedData NDName="deductible" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;deductible&apos;]}"/>
+      <NamedData NDName="effectiveDate" NDType="java.util.Date" NDValue="#{pageFlowScope.form.values[&apos;effectiveDate&apos;]}"/>
+    </methodAction>
+    <methodAction id="reinstatePolicy" RequiresUpdateModel="true" Action="invokeMethod" MethodName="reinstatePolicy" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="policyId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;policyId&apos;]}"/>
+      <NamedData NDName="note" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;note&apos;]}"/>
+    </methodAction>
+    <methodAction id="renewPolicy" RequiresUpdateModel="true" Action="invokeMethod" MethodName="renewPolicy" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="policyId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;policyId&apos;]}"/>
+    </methodAction>
+    <methodAction id="searchPolicies" RequiresUpdateModel="true" Action="invokeMethod" MethodName="searchPolicies" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="status" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;status&apos;]}"/>
+      <NamedData NDName="searchText" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;searchText&apos;]}"/>
+    </methodAction>
+    <methodAction id="uploadDocument" RequiresUpdateModel="true" Action="invokeMethod" MethodName="uploadDocument" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="policyId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;policyId&apos;]}"/>
+      <NamedData NDName="fileName" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;fileName&apos;]}"/>
+      <NamedData NDName="contentType" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;contentType&apos;]}"/>
+      <NamedData NDName="data" NDType="byte[]" NDValue="#{pageFlowScope.form.values[&apos;data&apos;]}"/>
+    </methodAction>
+    <tree IterBinding="PolicySearchVO1Iterator" id="PolicySearchVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.PolicySearchVO" Name="PolicySearchVO10">
+        <AttrNames>
+          <Item Value="PolicyId"/>
+          <Item Value="PolicyNo"/>
+          <Item Value="Customer"/>
+          <Item Value="Status"/>
+          <Item Value="SumInsured"/>
+          <Item Value="Premium"/>
+          <Item Value="Expiry"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="PolicyEventVO1Iterator" id="PolicyEventVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.PolicyEventVO" Name="PolicyEventVO10">
+        <AttrNames>
+          <Item Value="EventType"/>
+          <Item Value="Detail"/>
+          <Item Value="EventAt"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="DocumentVO1Iterator" id="DocumentVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.DocumentVO" Name="DocumentVO10">
+        <AttrNames>
+          <Item Value="DocId"/>
+          <Item Value="FileName"/>
+          <Item Value="ContentType"/>
+          <Item Value="SizeBytes"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="LetterVO1Iterator" id="LetterVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.LetterVO" Name="LetterVO10">
+        <AttrNames>
+          <Item Value="CorrId"/>
+          <Item Value="TemplateCode"/>
+          <Item Value="Rendered"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+  </bindings>
+</pageDefinition>

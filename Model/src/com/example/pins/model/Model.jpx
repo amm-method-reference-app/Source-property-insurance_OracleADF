@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<JboProject xmlns="http://xmlns.oracle.com/bc4j" Name="Model" Version="12.1.3.0.0" SeparateXMLFiles="true" PackageName="com.example.pins.model">
+  <DesignTime>
+    <Attr Name="_appModuleNames0" Value="com.example.pins.model.services.PinsAppModule"/>
+    <Attr Name="_jprName" Value="../../../../../../Model.jpr"/>
+    <Attr Name="_jbo.TypeMapEntries" Value="Java"/>
+    <Attr Name="_NamedConnection" Value="pinsDS"/>
+  </DesignTime>
+  <Containee Name="views" PackageName="com.example.pins.model.views" ObjectType="JboPackage">
+    <DesignTime><Attr Name="_VO" Value="true"/></DesignTime>
+  </Containee>
+  <Containee Name="services" PackageName="com.example.pins.model.services" ObjectType="JboPackage">
+    <DesignTime><Attr Name="_AM" Value="true"/></DesignTime>
+  </Containee>
+</JboProject>

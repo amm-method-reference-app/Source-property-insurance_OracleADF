@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="InstallmentVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT TO_CHAR(inst_id) AS INSTID,
+       TO_CHAR(seq_no) AS SEQNO,
+       TO_CHAR(amount/100,'FM999999999990.00') AS AMOUNT,
+       TO_CHAR(due_date,'YYYY-MM-DD') AS DUEDATE,
+       paid_flag AS PAID
+FROM pins_installment
+WHERE NVL(:Authorized,'N') = 'Y' AND plan_id = TO_NUMBER(:PlanId)
+ORDER BY seq_no]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <Variable Name="PlanId" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="InstId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="INSTID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="SeqNo" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="SEQNO" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Amount" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="AMOUNT" SQLType="VARCHAR"/>
+  <ViewAttribute Name="DueDate" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="DUEDATE" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Paid" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="PAID" SQLType="VARCHAR"/>
+</ViewObject>
+

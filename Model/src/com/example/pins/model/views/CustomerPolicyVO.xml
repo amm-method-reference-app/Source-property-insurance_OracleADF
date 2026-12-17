@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="CustomerPolicyVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT TO_CHAR(policy_id) AS POLICYID,
+       policy_no AS POLICYNO,
+       status AS STATUS,
+       TO_CHAR(sum_insured/100,'FM999999999990.00') AS SUMINSURED,
+       TO_CHAR(premium/100,'FM999999999990.00') AS PREMIUM
+FROM pins_policy
+WHERE NVL(:Authorized,'N') = 'Y' AND customer_id = TO_NUMBER(:CustomerId)
+ORDER BY policy_id]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <Variable Name="CustomerId" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="PolicyId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="POLICYID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="PolicyNo" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="POLICYNO" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Status" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="STATUS" SQLType="VARCHAR"/>
+  <ViewAttribute Name="SumInsured" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="SUMINSURED" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Premium" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="PREMIUM" SQLType="VARCHAR"/>
+</ViewObject>
+

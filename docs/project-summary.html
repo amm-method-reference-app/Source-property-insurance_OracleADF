@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>PINS - Oracle ADF 12.1.3 project summary</title><style>body{font-family:Arial,sans-serif;background:#e9e9e9;margin:0}header{background:#c74634;color:#fff;padding:18px 0}.w{width:1000px;margin:0 auto}.c{background:#fff;margin:16px auto;width:1000px;padding:16px 20px;box-sizing:border-box;border-radius:4px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:5px 8px;text-align:left;font-size:14px;vertical-align:top}th{background:#f0f0f0}h2{margin-top:0}.warn{background:#fff4d6;border:1px solid #e0b84d;padding:10px 14px;border-radius:4px}code{background:#f4f4f4;padding:1px 4px}</style></head><body>
+<header><div class="w"><h1 style="margin:0">PINS - property-insurance legacy application, Oracle ADF 12.1.3</h1><div>Synthetic, non-production source for modernization with Method as Code</div></div></header>
+<div class="c"><div class="warn"><b>State: source-complete, not compiled, not deployed, not run.</b> No JDK, JDeveloper, WebLogic or Oracle Database was available. Only static checks and helper scripts were executed. All 84 JUnit tests are unexecuted.</div></div>
+<div class="c"><h2>Verification states</h2><table><tr><th>State</th><th>What</th></tr>
+<tr><td>Verified by execution</td><td>Only <code>count-loc.ps1</code>, <code>static-check.py</code>, <code>gen-ui.ps1</code>, <code>gen-trace.py</code>. No application code, SQL or test.</td></tr>
+<tr><td>Statically checked</td><td>68 XML-family files well-formed; 41 Java files balanced with matching packages; tables, permissions, application-module methods, bindings, EL beans, task flows and web.xml classes cross-referenced (text checks, not a compiler); <code>af:</code> tags read against the 12.1.3 tag reference.</td></tr>
+<tr><td>Not run</td><td>Java compile, JUnit, schema/seed/reset on Oracle, JDeveloper import, WebLogic deployment, every page, flow, job and download.</td></tr>
+<tr><td>Unverified (from memory)</td><td>View-object custom-SQL XML, <code>adfm.xml</code>, <code>Model.jpx</code>, <code>.jws</code>/<code>.jpr</code>, ADF filters and <code>weblogic.xml</code> library reference.</td></tr></table></div>
+<div class="c"><h2>Profile (user-supplied Oracle certification matrix)</h2><p>WebLogic 12.1.3 + ADF 12.1.3; JDK 1.7/1.8 (source level 1.7); Oracle Database 11.2.0.3+/12.1 (XE unsupported); JDBC thin 12.1.0.2. Release dates and JDeveloper requirements are not verified.</p></div>
+<div class="c"><h2>Architecture in one view</h2><p>Browser &rarr; ADF Faces (<code>main.jspx</code> with one dynamic region) &rarr; 8 bounded task flows (JSFF) &rarr; ADF Model page definitions &rarr; ADF BC application module <code>PinsAppModule</code> (57 client methods, 26 read-only custom-SQL view objects) &rarr; transactional JDBC services (<code>svc</code>) &rarr; pure rules (<code>rules</code>) &rarr; Oracle (30 tables, one sequence). Authorization, transactions, ledger posting and audit live in the service layer; ADF view objects are guarded by an <code>Authorized</code> bind variable.</p></div>
+<div class="c"><h2>Business coverage</h2><table><tr><th>Area</th><th>Implemented in source</th></tr>
+<tr><td>Customers, properties</td><td>search, create, duplicate check, details</td></tr>
+<tr><td>Policies, underwriting</td><td>rating, quote, referral, bind, activate, endorse, renew, cancel, reinstate, moratoria, status machine</td></tr>
+<tr><td>Claims</td><td>FNOL, assign, reserve, pay with approval limit, settle/deny/close, fraud flag, recoveries</td></tr>
+<tr><td>Billing, refunds, commissions</td><td>invoices, payments, payment plans, four-eyes refunds, commission accrual</td></tr>
+<tr><td>Reinsurance</td><td>treaties, cessions</td></tr>
+<tr><td>Financial ledger</td><td>double-entry journals in the business transaction, trial balance, entries by record, LEDGER_CHECK</td></tr>
+<tr><td>Documents</td><td>upload, list, download servlet, letters from templates</td></tr>
+<tr><td>Administration, audit, reports, jobs</td><td>users, settings, audit search, 4 CSV reports, 6 batch jobs, in-process scheduler</td></tr></table></div>
+<div class="c"><h2>Size (<code>scripts/count-loc.ps1</code>, 2026-12-17; nonblank, non-comment-only lines)</h2><table><tr><th>Category</th><th>Files</th><th>Code</th></tr>
+<tr><td>Java: rules, svc, am, tools</td><td>26</td><td>2,007</td></tr><tr><td>Java: ADF BC implementation</td><td>2</td><td>317</td></tr><tr><td>Java: ViewController</td><td>6</td><td>236</td></tr>
+<tr><td><b>Application Java total</b></td><td><b>34</b></td><td><b>2,560</b></td></tr>
+<tr><td>Java: JUnit tests</td><td>7</td><td>635</td></tr><tr><td>SQL</td><td>4</td><td>238</td></tr>
+<tr><td>XML: Model</td><td>31</td><td>854</td></tr><tr><td>XML: ViewController</td><td>24</td><td>957</td></tr><tr><td>JSPX/JSFF</td><td>10</td><td>750</td></tr><tr><td>Scripts and QA tools</td><td>8</td><td>764</td></tr></table>
+<p>The ~10,000-line default was not pursued; correctness and consistency were prioritised as requested.</p></div>
+<div class="c"><h2>Documents</h2><p>See <code>docs/modernization/</code> (8 files), <code>STATUS.md</code>, <code>BRING-UP.md</code>, <code>SOURCE_INVENTORY.md</code> and <a href="token-usage-and-time.html">token usage and time</a> (unavailable).</p></div>
+</body></html>

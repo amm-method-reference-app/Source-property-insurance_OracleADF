@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<adfc-config xmlns="http://xmlns.oracle.com/adf/controller" version="1.2">
+  <task-flow-definition id="dashboard-flow">
+    <default-activity>dashboard</default-activity>
+    <managed-bean id="__1">
+      <managed-bean-name>form</managed-bean-name>
+      <managed-bean-class>com.example.pins.view.FormBean</managed-bean-class>
+      <managed-bean-scope>pageFlow</managed-bean-scope>
+    </managed-bean>
+    <view id="dashboard">
+      <page>/fragments/dashboard.jsff</page>
+    </view>
+    <use-page-fragments/>
+  </task-flow-definition>
+</adfc-config>

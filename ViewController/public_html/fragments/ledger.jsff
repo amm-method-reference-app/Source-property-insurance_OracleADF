@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<jsp:root xmlns:jsp="http://java.sun.com/JSP/Page" version="2.1" xmlns:f="http://java.sun.com/jsf/core" xmlns:af="http://xmlns.oracle.com/adf/faces/rich">
+  <af:panelGroupLayout layout="vertical" rendered="#{sessionBean.canBilling}" id="root">
+    <af:outputText value="Financial ledger" inlineStyle="font-size:large;font-weight:bold" id="title"/>
+      <af:panelGroupLayout layout="vertical" id="g1">
+        <af:panelHeader text="Trial balance (all accounts; debits must equal credits)" id="h2">
+          <af:panelGroupLayout layout="horizontal" id="p3">
+            <af:button text="Refresh" actionListener="#{bindings.loadTrialBalance.execute}" disabled="#{!bindings.loadTrialBalance.enabled}" id="b4"/>
+          </af:panelGroupLayout>
+          <af:table value="#{bindings.LedgerBalanceVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t5">
+            <af:column headerText="Account" id="k6"><af:outputText value="#{row.Account}" id="v7"/></af:column>
+            <af:column headerText="Debits" id="k8"><af:outputText value="#{row.Debits}" id="v9"/></af:column>
+            <af:column headerText="Credits" id="k10"><af:outputText value="#{row.Credits}" id="v11"/></af:column>
+            <af:column headerText="Balance" id="k12"><af:outputText value="#{row.Balance}" id="v13"/></af:column>
+          </af:table>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g14">
+        <af:panelHeader text="Journal entries for a business record" id="h15">
+          <af:panelFormLayout id="f16">
+            <af:selectOneChoice label="Reference type" value="#{pageFlowScope.form.values['refType']}" unselectedLabel="(none)" id="s17">
+              <af:selectItem label="INVOICE" value="INVOICE" id="o18"/>
+              <af:selectItem label="INVOICE_PAYMENT" value="INVOICE_PAYMENT" id="o19"/>
+              <af:selectItem label="CLAIM_PAYMENT" value="CLAIM_PAYMENT" id="o20"/>
+              <af:selectItem label="REFUND" value="REFUND" id="o21"/>
+              <af:selectItem label="COMMISSION" value="COMMISSION" id="o22"/>
+              <af:selectItem label="RECOVERY" value="RECOVERY" id="o23"/>
+              <af:selectItem label="CESSION" value="CESSION" id="o24"/>
+            </af:selectOneChoice>
+            <af:inputText label="Reference id" value="#{pageFlowScope.form.values['refId']}" columns="40" id="i25"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p26">
+            <af:button text="Show entries" actionListener="#{bindings.loadLedgerEntries.execute}" disabled="#{!bindings.loadLedgerEntries.enabled}" id="b27"/>
+          </af:panelGroupLayout>
+          <af:table value="#{bindings.LedgerEntryVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t28">
+            <af:column headerText="JournalId" id="k29"><af:outputText value="#{row.JournalId}" id="v30"/></af:column>
+            <af:column headerText="Account" id="k31"><af:outputText value="#{row.Account}" id="v32"/></af:column>
+            <af:column headerText="Debit" id="k33"><af:outputText value="#{row.Debit}" id="v34"/></af:column>
+            <af:column headerText="Credit" id="k35"><af:outputText value="#{row.Credit}" id="v36"/></af:column>
+            <af:column headerText="Memo" id="k37"><af:outputText value="#{row.Memo}" id="v38"/></af:column>
+          </af:table>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+  </af:panelGroupLayout>
+</jsp:root>

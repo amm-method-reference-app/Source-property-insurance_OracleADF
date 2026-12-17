@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<weblogic-web-app xmlns="http://xmlns.oracle.com/weblogic/weblogic-web-app">
+  <!-- UNVERIFIED: the shared library name is the one JDeveloper normally writes for ADF; confirm on first open. -->
+  <context-root>pins</context-root>
+  <library-ref><library-name>adf.oracle.domain</library-name></library-ref>
+</weblogic-web-app>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<pageDefinition xmlns="http://xmlns.oracle.com/adfm/uimodel" version="12.1.3.0.0" id="dashboardPageDef" Package="com.example.pins.view.pageDefs">
+  <parameters/>
+  <executables>
+    <variableIterator id="variables"/>
+    <iterator Binds="DashboardKpiVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="DashboardKpiVO1Iterator"/>
+    <iterator Binds="NotificationVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="NotificationVO1Iterator"/>
+    <iterator Binds="TaskVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="TaskVO1Iterator"/>
+    <invokeAction Binds="loadDashboard" id="invoke_loadDashboard" Refresh="always"/>
+  </executables>
+  <bindings>
+    <methodAction id="completeTask" RequiresUpdateModel="true" Action="invokeMethod" MethodName="completeTask" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="taskId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;taskId&apos;]}"/>
+    </methodAction>
+    <methodAction id="loadDashboard" RequiresUpdateModel="true" Action="invokeMethod" MethodName="loadDashboard" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+    </methodAction>
+    <methodAction id="markNotificationRead" RequiresUpdateModel="true" Action="invokeMethod" MethodName="markNotificationRead" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="notificationId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;notificationId&apos;]}"/>
+    </methodAction>
+    <tree IterBinding="DashboardKpiVO1Iterator" id="DashboardKpiVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.DashboardKpiVO" Name="DashboardKpiVO10">
+        <AttrNames>
+          <Item Value="ActivePolicies"/>
+          <Item Value="ReferredPolicies"/>
+          <Item Value="OpenClaims"/>
+          <Item Value="OverdueInvoices"/>
+          <Item Value="OpenTasks"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="TaskVO1Iterator" id="TaskVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.TaskVO" Name="TaskVO10">
+        <AttrNames>
+          <Item Value="TaskId"/>
+          <Item Value="Title"/>
+          <Item Value="PolicyId"/>
+          <Item Value="DueDate"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="NotificationVO1Iterator" id="NotificationVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.NotificationVO" Name="NotificationVO10">
+        <AttrNames>
+          <Item Value="NotifId"/>
+          <Item Value="Message"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+  </bindings>
+</pageDefinition>

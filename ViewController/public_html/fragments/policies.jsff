@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<jsp:root xmlns:jsp="http://java.sun.com/JSP/Page" version="2.1" xmlns:f="http://java.sun.com/jsf/core" xmlns:af="http://xmlns.oracle.com/adf/faces/rich">
+  <af:panelGroupLayout layout="vertical" id="root">
+    <af:outputText value="Policies and underwriting" inlineStyle="font-size:large;font-weight:bold" id="title"/>
+      <af:panelGroupLayout layout="vertical" id="g1">
+        <af:panelHeader text="Search" id="h2">
+          <af:panelFormLayout id="f3">
+            <af:selectOneChoice label="Status" value="#{pageFlowScope.form.values['status']}" unselectedLabel="(none)" id="s4">
+              <af:selectItem label="QUOTE" value="QUOTE" id="o5"/>
+              <af:selectItem label="REFERRED" value="REFERRED" id="o6"/>
+              <af:selectItem label="BOUND" value="BOUND" id="o7"/>
+              <af:selectItem label="ACTIVE" value="ACTIVE" id="o8"/>
+              <af:selectItem label="CANCELLED" value="CANCELLED" id="o9"/>
+              <af:selectItem label="EXPIRED" value="EXPIRED" id="o10"/>
+            </af:selectOneChoice>
+            <af:inputText label="Policy no. or customer name" value="#{pageFlowScope.form.values['searchText']}" columns="40" id="i11"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p12">
+            <af:button text="Search" actionListener="#{bindings.searchPolicies.execute}" disabled="#{!bindings.searchPolicies.enabled}" id="b13"/>
+          </af:panelGroupLayout>
+          <af:table value="#{bindings.PolicySearchVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t14">
+            <af:column headerText="PolicyId" id="k15"><af:outputText value="#{row.PolicyId}" id="v16"/></af:column>
+            <af:column headerText="PolicyNo" id="k17"><af:outputText value="#{row.PolicyNo}" id="v18"/></af:column>
+            <af:column headerText="Customer" id="k19"><af:outputText value="#{row.Customer}" id="v20"/></af:column>
+            <af:column headerText="Status" id="k21"><af:outputText value="#{row.Status}" id="v22"/></af:column>
+            <af:column headerText="SumInsured" id="k23"><af:outputText value="#{row.SumInsured}" id="v24"/></af:column>
+            <af:column headerText="Premium" id="k25"><af:outputText value="#{row.Premium}" id="v26"/></af:column>
+            <af:column headerText="Expiry" id="k27"><af:outputText value="#{row.Expiry}" id="v28"/></af:column>
+          </af:table>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" rendered="#{sessionBean.canQuote}" id="g29">
+        <af:panelHeader text="Quote" id="h30">
+          <af:panelFormLayout id="f31">
+            <af:inputText label="Property id" value="#{pageFlowScope.form.values['propertyId']}" columns="40" id="i32"/>
+            <af:inputText label="Sum insured" value="#{pageFlowScope.form.values['sumInsured']}" columns="40" id="i33"/>
+            <af:inputText label="Deductible" value="#{pageFlowScope.form.values['deductible']}" columns="40" id="i34"/>
+            <af:inputDate label="Effective date" value="#{pageFlowScope.form.values['effectiveDate']}" id="d35"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p36">
+            <af:button text="Create quote" actionListener="#{bindings.quote.execute}" disabled="#{!bindings.quote.enabled}" id="b37"/>
+          </af:panelGroupLayout>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" rendered="#{sessionBean.canQuote}" id="g38">
+        <af:panelHeader text="Policy actions" id="h39">
+          <af:panelFormLayout id="f40">
+            <af:inputText label="Policy id" value="#{pageFlowScope.form.values['policyId']}" columns="40" id="i41"/>
+            <af:inputText label="New sum insured (endorsement)" value="#{pageFlowScope.form.values['newSumInsured']}" columns="40" id="i42"/>
+            <af:inputText label="Reason or note" value="#{pageFlowScope.form.values['note']}" columns="40" id="i43"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p44">
+            <af:button text="Bind" actionListener="#{bindings.bindPolicy.execute}" disabled="#{!bindings.bindPolicy.enabled}" rendered="#{sessionBean.canBind}" id="b45"/>
+            <af:button text="Activate" actionListener="#{bindings.activatePolicy.execute}" disabled="#{!bindings.activatePolicy.enabled}" rendered="#{sessionBean.canBind}" id="b46"/>
+            <af:button text="Endorse" actionListener="#{bindings.endorsePolicy.execute}" disabled="#{!bindings.endorsePolicy.enabled}" rendered="#{sessionBean.canPolicyAdmin}" id="b47"/>
+            <af:button text="Renew" actionListener="#{bindings.renewPolicy.execute}" disabled="#{!bindings.renewPolicy.enabled}" id="b48"/>
+            <af:button text="Cancel" actionListener="#{bindings.cancelPolicy.execute}" disabled="#{!bindings.cancelPolicy.enabled}" rendered="#{sessionBean.canPolicyAdmin}" id="b49"/>
+            <af:button text="Reinstate" actionListener="#{bindings.reinstatePolicy.execute}" disabled="#{!bindings.reinstatePolicy.enabled}" rendered="#{sessionBean.canPolicyAdmin}" id="b50"/>
+          </af:panelGroupLayout>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" rendered="#{sessionBean.canUnderwrite}" id="g51">
+        <af:panelHeader text="Underwriting referral decision (policy id and note above)" id="h52">
+          <af:panelGroupLayout layout="horizontal" id="p53">
+            <af:button text="Approve referral" actionListener="#{bindings.approveReferral.execute}" disabled="#{!bindings.approveReferral.enabled}" id="b54"/>
+            <af:button text="Decline referral" actionListener="#{bindings.declineReferral.execute}" disabled="#{!bindings.declineReferral.enabled}" id="b55"/>
+          </af:panelGroupLayout>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g56">
+        <af:panelHeader text="History, documents and letters (policy id above)" id="h57">
+          <af:panelGroupLayout layout="horizontal" id="p58">
+            <af:button text="Show" actionListener="#{bindings.loadPolicyDetails.execute}" disabled="#{!bindings.loadPolicyDetails.enabled}" id="b59"/>
+          </af:panelGroupLayout>
+          <af:outputText value="Events" inlineStyle="font-weight:bold" id="x60"/>
+          <af:table value="#{bindings.PolicyEventVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t61">
+            <af:column headerText="EventType" id="k62"><af:outputText value="#{row.EventType}" id="v63"/></af:column>
+            <af:column headerText="Detail" id="k64"><af:outputText value="#{row.Detail}" id="v65"/></af:column>
+            <af:column headerText="EventAt" id="k66"><af:outputText value="#{row.EventAt}" id="v67"/></af:column>
+          </af:table>
+          <af:outputText value="Documents" inlineStyle="font-weight:bold" id="x68"/>
+          <af:table value="#{bindings.DocumentVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t69">
+            <af:column headerText="DocId" id="k70"><af:outputText value="#{row.DocId}" id="v71"/></af:column>
+            <af:column headerText="FileName" id="k72"><af:outputText value="#{row.FileName}" id="v73"/></af:column>
+            <af:column headerText="ContentType" id="k74"><af:outputText value="#{row.ContentType}" id="v75"/></af:column>
+            <af:column headerText="SizeBytes" id="k76"><af:outputText value="#{row.SizeBytes}" id="v77"/></af:column>
+            <af:column headerText="Download" id="k78"><af:button text="Download" destination="/download?doc=#{row.DocId}" targetFrame="_blank" id="v79"/></af:column>
+          </af:table>
+          <af:outputText value="Letters" inlineStyle="font-weight:bold" id="x80"/>
+          <af:table value="#{bindings.LetterVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t81">
+            <af:column headerText="CorrId" id="k82"><af:outputText value="#{row.CorrId}" id="v83"/></af:column>
+            <af:column headerText="TemplateCode" id="k84"><af:outputText value="#{row.TemplateCode}" id="v85"/></af:column>
+            <af:column headerText="Rendered" id="k86"><af:outputText value="#{row.Rendered}" id="v87"/></af:column>
+          </af:table>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" rendered="#{sessionBean.canQuote}" id="g88">
+        <af:panelHeader text="Generate letter (policy id above)" id="h89">
+          <af:panelFormLayout id="f90">
+            <af:selectOneChoice label="Template" value="#{pageFlowScope.form.values['templateCode']}" unselectedLabel="(none)" id="s91">
+              <af:selectItem label="WELCOME" value="WELCOME" id="o92"/>
+              <af:selectItem label="RENEWAL" value="RENEWAL" id="o93"/>
+              <af:selectItem label="CANCEL" value="CANCEL" id="o94"/>
+            </af:selectOneChoice>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p95">
+            <af:button text="Generate letter" actionListener="#{bindings.generateLetter.execute}" disabled="#{!bindings.generateLetter.enabled}" id="b96"/>
+          </af:panelGroupLayout>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" rendered="#{sessionBean.canQuote}" id="g97">
+        <af:panelHeader text="Upload document (policy id above; text or PDF up to 1 MB)" id="h98">
+          <af:panelFormLayout id="f99">
+            <af:inputFile label="File" value="#{pageFlowScope.form.values['upload']}" valueChangeListener="#{pageFlowScope.form.fileUploaded}" id="u100"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p101">
+            <af:button text="Store uploaded file" actionListener="#{bindings.uploadDocument.execute}" disabled="#{!bindings.uploadDocument.enabled}" id="b102"/>
+          </af:panelGroupLayout>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+  </af:panelGroupLayout>
+</jsp:root>

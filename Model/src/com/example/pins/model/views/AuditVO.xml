@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="AuditVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT TO_CHAR(audit_id) AS AUDITID,
+       entity AS ENTITY,
+       NVL(entity_id,' ') AS ENTITYID,
+       action AS ACTION,
+       outcome AS OUTCOME,
+       NVL(detail,' ') AS DETAIL,
+       TO_CHAR(at_ts,'YYYY-MM-DD HH24:MI:SS') AS AT
+FROM pins_audit
+WHERE NVL(:Authorized,'N') = 'Y' AND (:Entity IS NULL OR entity = :Entity) AND (:Outcome IS NULL OR outcome = :Outcome)
+ORDER BY audit_id DESC]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <Variable Name="Entity" Kind="where" Type="java.lang.String"/>
+  <Variable Name="Outcome" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="AuditId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="AUDITID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Entity" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="ENTITY" SQLType="VARCHAR"/>
+  <ViewAttribute Name="EntityId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="ENTITYID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Action" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="ACTION" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Outcome" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="OUTCOME" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Detail" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="DETAIL" SQLType="VARCHAR"/>
+  <ViewAttribute Name="At" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="AT" SQLType="VARCHAR"/>
+</ViewObject>
+

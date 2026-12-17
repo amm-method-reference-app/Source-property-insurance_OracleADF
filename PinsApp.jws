@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<!-- UNVERIFIED JDeveloper workspace file (hand-written; the 12.1.3 documentation does not show .jws/.jpr syntax). -->
+<jws:workspace xmlns:jws="http://xmlns.oracle.com/ide/project" version="12.1.3.0.0">
+  <list n="listOfChildren">
+    <hash><value n="path" v="Model/Model.jpr"/></hash>
+    <hash><value n="path" v="ViewController/ViewController.jpr"/></hash>
+  </list>
+</jws:workspace>

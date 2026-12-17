@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="PolicySearchVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT TO_CHAR(p.policy_id) AS POLICYID,
+       p.policy_no AS POLICYNO,
+       u.full_name AS CUSTOMER,
+       p.status AS STATUS,
+       TO_CHAR(p.sum_insured/100,'FM999999999990.00') AS SUMINSURED,
+       TO_CHAR(p.premium/100,'FM999999999990.00') AS PREMIUM,
+       TO_CHAR(p.expiry_date,'YYYY-MM-DD') AS EXPIRY
+FROM pins_policy p JOIN pins_customer u ON u.customer_id = p.customer_id
+WHERE NVL(:Authorized,'N') = 'Y' AND (:Status IS NULL OR p.status = :Status) AND (:SearchText IS NULL OR p.policy_no = :SearchText OR UPPER(u.full_name) LIKE '%'||UPPER(:SearchText)||'%')
+ORDER BY p.policy_id]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <Variable Name="Status" Kind="where" Type="java.lang.String"/>
+  <Variable Name="SearchText" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="PolicyId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="POLICYID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="PolicyNo" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="POLICYNO" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Customer" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="CUSTOMER" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Status" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="STATUS" SQLType="VARCHAR"/>
+  <ViewAttribute Name="SumInsured" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="SUMINSURED" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Premium" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="PREMIUM" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Expiry" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="EXPIRY" SQLType="VARCHAR"/>
+</ViewObject>
+

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<jsp:root xmlns:jsp="http://java.sun.com/JSP/Page" version="2.1" xmlns:f="http://java.sun.com/jsf/core" xmlns:af="http://xmlns.oracle.com/adf/faces/rich">
+  <af:panelGroupLayout layout="vertical" rendered="#{sessionBean.canUnderwrite}" id="root">
+    <af:outputText value="Reinsurance and moratoria" inlineStyle="font-size:large;font-weight:bold" id="title"/>
+      <af:panelGroupLayout layout="vertical" id="g1">
+        <af:panelHeader text="Treaties and cessions" id="h2">
+          <af:panelGroupLayout layout="horizontal" id="p3">
+            <af:button text="Refresh" actionListener="#{bindings.loadReinsurance.execute}" disabled="#{!bindings.loadReinsurance.enabled}" id="b4"/>
+          </af:panelGroupLayout>
+          <af:outputText value="Treaties" inlineStyle="font-weight:bold" id="x5"/>
+          <af:table value="#{bindings.TreatyVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t6">
+            <af:column headerText="TreatyId" id="k7"><af:outputText value="#{row.TreatyId}" id="v8"/></af:column>
+            <af:column headerText="Name" id="k9"><af:outputText value="#{row.Name}" id="v10"/></af:column>
+            <af:column headerText="Retention" id="k11"><af:outputText value="#{row.Retention}" id="v12"/></af:column>
+            <af:column headerText="CessionBp" id="k13"><af:outputText value="#{row.CessionBp}" id="v14"/></af:column>
+            <af:column headerText="Active" id="k15"><af:outputText value="#{row.Active}" id="v16"/></af:column>
+          </af:table>
+          <af:outputText value="Cessions" inlineStyle="font-weight:bold" id="x17"/>
+          <af:table value="#{bindings.CessionVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t18">
+            <af:column headerText="CessionId" id="k19"><af:outputText value="#{row.CessionId}" id="v20"/></af:column>
+            <af:column headerText="PolicyId" id="k21"><af:outputText value="#{row.PolicyId}" id="v22"/></af:column>
+            <af:column headerText="TreatyId" id="k23"><af:outputText value="#{row.TreatyId}" id="v24"/></af:column>
+            <af:column headerText="CededSi" id="k25"><af:outputText value="#{row.CededSi}" id="v26"/></af:column>
+            <af:column headerText="CededPremium" id="k27"><af:outputText value="#{row.CededPremium}" id="v28"/></af:column>
+          </af:table>
+          <af:outputText value="Moratoria" inlineStyle="font-weight:bold" id="x29"/>
+          <af:table value="#{bindings.MoratoriumVO1.collectionModel}" var="row" rowBandingInterval="1" emptyText="No rows to show. Use the button above to load data." columnStretching="last" id="t30">
+            <af:column headerText="MoratoriumId" id="k31"><af:outputText value="#{row.MoratoriumId}" id="v32"/></af:column>
+            <af:column headerText="Region" id="k33"><af:outputText value="#{row.Region}" id="v34"/></af:column>
+            <af:column headerText="StartDate" id="k35"><af:outputText value="#{row.StartDate}" id="v36"/></af:column>
+            <af:column headerText="EndDate" id="k37"><af:outputText value="#{row.EndDate}" id="v38"/></af:column>
+            <af:column headerText="Reason" id="k39"><af:outputText value="#{row.Reason}" id="v40"/></af:column>
+          </af:table>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g41">
+        <af:panelHeader text="Cede a policy" id="h42">
+          <af:panelFormLayout id="f43">
+            <af:inputText label="Policy id" value="#{pageFlowScope.form.values['cedePolicyId']}" columns="40" id="i44"/>
+            <af:inputText label="Treaty id" value="#{pageFlowScope.form.values['treatyId']}" columns="40" id="i45"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p46">
+            <af:button text="Cede" actionListener="#{bindings.cedePolicy.execute}" disabled="#{!bindings.cedePolicy.enabled}" id="b47"/>
+          </af:panelGroupLayout>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+      <af:panelGroupLayout layout="vertical" id="g48">
+        <af:panelHeader text="New moratorium" id="h49">
+          <af:panelFormLayout id="f50">
+            <af:inputText label="Region" value="#{pageFlowScope.form.values['region']}" columns="40" id="i51"/>
+            <af:inputDate label="Start date" value="#{pageFlowScope.form.values['startDate']}" id="d52"/>
+            <af:inputDate label="End date" value="#{pageFlowScope.form.values['endDate']}" id="d53"/>
+            <af:inputText label="Reason" value="#{pageFlowScope.form.values['moratoriumReason']}" columns="40" id="i54"/>
+          </af:panelFormLayout>
+          <af:panelGroupLayout layout="horizontal" id="p55">
+            <af:button text="Add moratorium" actionListener="#{bindings.addMoratorium.execute}" disabled="#{!bindings.addMoratorium.enabled}" id="b56"/>
+          </af:panelGroupLayout>
+        </af:panelHeader>
+      </af:panelGroupLayout>
+  </af:panelGroupLayout>
+</jsp:root>

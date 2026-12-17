@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<adfc-config xmlns="http://xmlns.oracle.com/adf/controller" version="1.2">
+  <task-flow-definition id="ledger-flow">
+    <default-activity>ledger</default-activity>
+    <managed-bean id="__1">
+      <managed-bean-name>form</managed-bean-name>
+      <managed-bean-class>com.example.pins.view.FormBean</managed-bean-class>
+      <managed-bean-scope>pageFlow</managed-bean-scope>
+    </managed-bean>
+    <view id="ledger">
+      <page>/fragments/ledger.jsff</page>
+    </view>
+    <use-page-fragments/>
+  </task-flow-definition>
+</adfc-config>

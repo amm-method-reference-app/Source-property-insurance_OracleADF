@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- UNVERIFIED registry element syntax: the developer guide (A.4) names the registries but shows no sample.
+     JDeveloper regenerates this file when the project is opened. -->
+<adfm xmlns="http://xmlns.oracle.com/adfm/metainf" version="12.1.3.0.0">
+  <BusinessComponentServiceRegistry>
+    <Item path="com/example/pins/model/services/common/bc4j.xcfg"/>
+  </BusinessComponentServiceRegistry>
+  <BusinessComponentProjectRegistry>
+    <Item path="com/example/pins/model/Model.jpx"/>
+  </BusinessComponentProjectRegistry>
+</adfm>

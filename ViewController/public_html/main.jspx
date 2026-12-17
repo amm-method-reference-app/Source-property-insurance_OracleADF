@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<jsp:root xmlns:jsp="http://java.sun.com/JSP/Page" version="2.1" xmlns:f="http://java.sun.com/jsf/core" xmlns:af="http://xmlns.oracle.com/adf/faces/rich">
+  <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+  <f:view>
+    <af:document title="PINS demo (synthetic data)" id="d1">
+      <af:form usesUpload="true" id="f1">
+        <af:panelHeader text="PINS property insurance (training system, synthetic data)" id="ph1">
+          <f:facet name="toolbar">
+            <af:toolbar id="tb1">
+              <af:button text="Dashboard" actionListener="#{shell.showDashboard}" immediate="true" id="nav1"/>
+              <af:button text="Customers" actionListener="#{shell.showCustomers}" immediate="true" id="nav2"/>
+              <af:button text="Policies" actionListener="#{shell.showPolicies}" immediate="true" rendered="#{sessionBean.canQuote}" id="nav3"/>
+              <af:button text="Claims" actionListener="#{shell.showClaims}" immediate="true" rendered="#{sessionBean.canClaims}" id="nav4"/>
+              <af:button text="Billing" actionListener="#{shell.showBilling}" immediate="true" rendered="#{sessionBean.canBilling}" id="nav5"/>
+              <af:button text="Reinsurance" actionListener="#{shell.showReinsurance}" immediate="true" rendered="#{sessionBean.canUnderwrite}" id="nav6"/>
+              <af:button text="Ledger" actionListener="#{shell.showLedger}" immediate="true" rendered="#{sessionBean.canBilling}" id="nav7"/>
+              <af:button text="Administration" actionListener="#{shell.showAdmin}" immediate="true" rendered="#{sessionBean.admin}" id="nav8"/>
+              <af:button text="Sign out" action="#{sessionBean.logout}" immediate="true" id="navout"/>
+            </af:toolbar>
+          </f:facet>
+          <af:messages id="m1"/>
+          <af:outputText value="Signed in as #{sessionBean.username} (#{sessionBean.role}) | Database: #{sessionBean.connectionStatus}" id="o1"/>
+          <af:region value="#{bindings.dynamicRegion1.regionModel}" partialTriggers="nav1 nav2 nav3 nav4 nav5 nav6 nav7 nav8" id="r1"/>
+        </af:panelHeader>
+      </af:form>
+    </af:document>
+  </f:view>
+</jsp:root>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<pageDefinition xmlns="http://xmlns.oracle.com/adfm/uimodel" version="12.1.3.0.0" id="claimsPageDef" Package="com.example.pins.view.pageDefs">
+  <parameters/>
+  <executables>
+    <variableIterator id="variables"/>
+    <iterator Binds="ClaimSearchVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="ClaimSearchVO1Iterator"/>
+    <iterator Binds="RecoveryVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="RecoveryVO1Iterator"/>
+  </executables>
+  <bindings>
+    <methodAction id="assignClaim" RequiresUpdateModel="true" Action="invokeMethod" MethodName="assignClaim" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="claimId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;claimId&apos;]}"/>
+      <NamedData NDName="adjusterId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;adjusterId&apos;]}"/>
+    </methodAction>
+    <methodAction id="closeClaim" RequiresUpdateModel="true" Action="invokeMethod" MethodName="closeClaim" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="claimId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;claimId&apos;]}"/>
+    </methodAction>
+    <methodAction id="denyClaim" RequiresUpdateModel="true" Action="invokeMethod" MethodName="denyClaim" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="claimId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;claimId&apos;]}"/>
+    </methodAction>
+    <methodAction id="flagFraud" RequiresUpdateModel="true" Action="invokeMethod" MethodName="flagFraud" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="claimId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;claimId&apos;]}"/>
+    </methodAction>
+    <methodAction id="loadRecoveries" RequiresUpdateModel="true" Action="invokeMethod" MethodName="loadRecoveries" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+    </methodAction>
+    <methodAction id="lodgeClaim" RequiresUpdateModel="true" Action="invokeMethod" MethodName="lodgeClaim" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="policyId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;policyId&apos;]}"/>
+      <NamedData NDName="lossDate" NDType="java.util.Date" NDValue="#{pageFlowScope.form.values[&apos;lossDate&apos;]}"/>
+      <NamedData NDName="description" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;description&apos;]}"/>
+    </methodAction>
+    <methodAction id="openRecovery" RequiresUpdateModel="true" Action="invokeMethod" MethodName="openRecovery" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="claimId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;recoveryClaimId&apos;]}"/>
+      <NamedData NDName="kind" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;kind&apos;]}"/>
+      <NamedData NDName="amount" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;recoveryExpected&apos;]}"/>
+    </methodAction>
+    <methodAction id="payClaim" RequiresUpdateModel="true" Action="invokeMethod" MethodName="payClaim" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="claimId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;claimId&apos;]}"/>
+      <NamedData NDName="amount" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;amount&apos;]}"/>
+    </methodAction>
+    <methodAction id="receiveRecovery" RequiresUpdateModel="true" Action="invokeMethod" MethodName="receiveRecovery" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="recoveryId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;recoveryId&apos;]}"/>
+      <NamedData NDName="amount" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;recoveryReceipt&apos;]}"/>
+    </methodAction>
+    <methodAction id="searchClaims" RequiresUpdateModel="true" Action="invokeMethod" MethodName="searchClaims" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="status" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;status&apos;]}"/>
+      <NamedData NDName="fraudOnly" NDType="java.lang.Boolean" NDValue="#{pageFlowScope.form.values[&apos;fraudOnly&apos;]}"/>
+    </methodAction>
+    <methodAction id="setReserve" RequiresUpdateModel="true" Action="invokeMethod" MethodName="setReserve" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="claimId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;claimId&apos;]}"/>
+      <NamedData NDName="reserve" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;reserve&apos;]}"/>
+    </methodAction>
+    <methodAction id="settleClaim" RequiresUpdateModel="true" Action="invokeMethod" MethodName="settleClaim" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="claimId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;claimId&apos;]}"/>
+    </methodAction>
+    <tree IterBinding="ClaimSearchVO1Iterator" id="ClaimSearchVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.ClaimSearchVO" Name="ClaimSearchVO10">
+        <AttrNames>
+          <Item Value="ClaimId"/>
+          <Item Value="ClaimNo"/>
+          <Item Value="PolicyId"/>
+          <Item Value="Status"/>
+          <Item Value="Reserve"/>
+          <Item Value="Paid"/>
+          <Item Value="Fraud"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="RecoveryVO1Iterator" id="RecoveryVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.RecoveryVO" Name="RecoveryVO10">
+        <AttrNames>
+          <Item Value="RecoveryId"/>
+          <Item Value="ClaimId"/>
+          <Item Value="Kind"/>
+          <Item Value="Expected"/>
+          <Item Value="Received"/>
+          <Item Value="Status"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+  </bindings>
+</pageDefinition>

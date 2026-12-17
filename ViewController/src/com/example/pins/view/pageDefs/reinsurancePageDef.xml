@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<pageDefinition xmlns="http://xmlns.oracle.com/adfm/uimodel" version="12.1.3.0.0" id="reinsurancePageDef" Package="com.example.pins.view.pageDefs">
+  <parameters/>
+  <executables>
+    <variableIterator id="variables"/>
+    <iterator Binds="CessionVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="CessionVO1Iterator"/>
+    <iterator Binds="MoratoriumVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="MoratoriumVO1Iterator"/>
+    <iterator Binds="TreatyVO1" RangeSize="25" DataControl="PinsAppModuleDataControl" id="TreatyVO1Iterator"/>
+    <invokeAction Binds="loadReinsurance" id="invoke_loadReinsurance" Refresh="always"/>
+  </executables>
+  <bindings>
+    <methodAction id="addMoratorium" RequiresUpdateModel="true" Action="invokeMethod" MethodName="addMoratorium" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="region" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;region&apos;]}"/>
+      <NamedData NDName="startDate" NDType="java.util.Date" NDValue="#{pageFlowScope.form.values[&apos;startDate&apos;]}"/>
+      <NamedData NDName="endDate" NDType="java.util.Date" NDValue="#{pageFlowScope.form.values[&apos;endDate&apos;]}"/>
+      <NamedData NDName="note" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;moratoriumReason&apos;]}"/>
+    </methodAction>
+    <methodAction id="cedePolicy" RequiresUpdateModel="true" Action="invokeMethod" MethodName="cedePolicy" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+      <NamedData NDName="policyId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;cedePolicyId&apos;]}"/>
+      <NamedData NDName="treatyId" NDType="java.lang.String" NDValue="#{pageFlowScope.form.values[&apos;treatyId&apos;]}"/>
+    </methodAction>
+    <methodAction id="loadReinsurance" RequiresUpdateModel="true" Action="invokeMethod" MethodName="loadReinsurance" IsViewObjectMethod="false" DataControl="PinsAppModuleDataControl" InstanceName="PinsAppModuleDataControl.dataProvider">
+      <NamedData NDName="token" NDType="java.lang.String" NDValue="#{sessionBean.token}"/>
+    </methodAction>
+    <tree IterBinding="TreatyVO1Iterator" id="TreatyVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.TreatyVO" Name="TreatyVO10">
+        <AttrNames>
+          <Item Value="TreatyId"/>
+          <Item Value="Name"/>
+          <Item Value="Retention"/>
+          <Item Value="CessionBp"/>
+          <Item Value="Active"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="CessionVO1Iterator" id="CessionVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.CessionVO" Name="CessionVO10">
+        <AttrNames>
+          <Item Value="CessionId"/>
+          <Item Value="PolicyId"/>
+          <Item Value="TreatyId"/>
+          <Item Value="CededSi"/>
+          <Item Value="CededPremium"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="MoratoriumVO1Iterator" id="MoratoriumVO1">
+      <nodeDefinition DefName="com.example.pins.model.views.MoratoriumVO" Name="MoratoriumVO10">
+        <AttrNames>
+          <Item Value="MoratoriumId"/>
+          <Item Value="Region"/>
+          <Item Value="StartDate"/>
+          <Item Value="EndDate"/>
+          <Item Value="Reason"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+  </bindings>
+</pageDefinition>

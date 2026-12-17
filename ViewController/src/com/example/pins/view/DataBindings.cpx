@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://xmlns.oracle.com/adfm/application" version="12.1.3.0.0" id="DataBindings" SeparateXMLFiles="false" Package="com.example.pins.view" ClientType="Generic">
+  <definitionFactories>
+    <factory nameSpace="http://xmlns.oracle.com/adf/controller/binding" className="oracle.adf.controller.internal.binding.TaskFlowBindingDefFactoryImpl"/>
+    <dtfactory className="oracle.adf.controller.internal.dtrt.binding.BindingDTObjectFactory"/>
+  </definitionFactories>
+  <pageMap>
+    <page path="/fragments/dashboard.jsff" usageId="com_example_pins_view_dashboardPageDef"/>
+    <page path="/fragments/customers.jsff" usageId="com_example_pins_view_customersPageDef"/>
+    <page path="/fragments/policies.jsff" usageId="com_example_pins_view_policiesPageDef"/>
+    <page path="/fragments/claims.jsff" usageId="com_example_pins_view_claimsPageDef"/>
+    <page path="/fragments/billing.jsff" usageId="com_example_pins_view_billingPageDef"/>
+    <page path="/fragments/reinsurance.jsff" usageId="com_example_pins_view_reinsurancePageDef"/>
+    <page path="/fragments/ledger.jsff" usageId="com_example_pins_view_ledgerPageDef"/>
+    <page path="/fragments/admin.jsff" usageId="com_example_pins_view_adminPageDef"/>
+    <page path="/main.jspx" usageId="com_example_pins_view_mainPageDef"/>
+  </pageMap>
+  <pageDefinitionUsages>
+    <page id="com_example_pins_view_dashboardPageDef" path="com.example.pins.view.pageDefs.dashboardPageDef"/>
+    <page id="com_example_pins_view_customersPageDef" path="com.example.pins.view.pageDefs.customersPageDef"/>
+    <page id="com_example_pins_view_policiesPageDef" path="com.example.pins.view.pageDefs.policiesPageDef"/>
+    <page id="com_example_pins_view_claimsPageDef" path="com.example.pins.view.pageDefs.claimsPageDef"/>
+    <page id="com_example_pins_view_billingPageDef" path="com.example.pins.view.pageDefs.billingPageDef"/>
+    <page id="com_example_pins_view_reinsurancePageDef" path="com.example.pins.view.pageDefs.reinsurancePageDef"/>
+    <page id="com_example_pins_view_ledgerPageDef" path="com.example.pins.view.pageDefs.ledgerPageDef"/>
+    <page id="com_example_pins_view_adminPageDef" path="com.example.pins.view.pageDefs.adminPageDef"/>
+    <page id="com_example_pins_view_mainPageDef" path="com.example.pins.view.pageDefs.mainPageDef"/>
+  </pageDefinitionUsages>
+  <dataControlUsages>
+    <BC4JDataControl id="PinsAppModuleDataControl" Package="com.example.pins.model.services" FactoryClass="oracle.adf.model.bc4j.DataControlFactoryImpl" SupportsTransactions="true" SupportsFindMode="true" SupportsRangesize="true" SupportsResetState="true" SupportsSortCollection="true" Configuration="PinsAppModuleLocal" syncMode="Immediate" xmlns="http://xmlns.oracle.com/adfm/datacontrol"/>
+  </dataControlUsages>
+</Application>

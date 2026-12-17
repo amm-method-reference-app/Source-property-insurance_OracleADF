@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="DocumentVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT TO_CHAR(doc_id) AS DOCID,
+       file_name AS FILENAME,
+       content_type AS CONTENTTYPE,
+       TO_CHAR(DBMS_LOB.GETLENGTH(content)) AS SIZEBYTES
+FROM pins_document
+WHERE NVL(:Authorized,'N') = 'Y' AND policy_id = TO_NUMBER(:PolicyId)
+ORDER BY doc_id]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <Variable Name="PolicyId" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="DocId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="DOCID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="FileName" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="FILENAME" SQLType="VARCHAR"/>
+  <ViewAttribute Name="ContentType" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="CONTENTTYPE" SQLType="VARCHAR"/>
+  <ViewAttribute Name="SizeBytes" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="SIZEBYTES" SQLType="VARCHAR"/>
+</ViewObject>
+

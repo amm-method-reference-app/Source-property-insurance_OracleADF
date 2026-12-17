@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<AppModule xmlns="http://xmlns.oracle.com/bc4j" Name="PinsAppModule" Version="12.1.3.0.0" ComponentClass="com.example.pins.model.services.PinsAppModuleImpl">
+  <ViewUsage Name="CustomerSearchVO1" ViewObjectName="com.example.pins.model.views.CustomerSearchVO"/>
+  <ViewUsage Name="CustomerPolicyVO1" ViewObjectName="com.example.pins.model.views.CustomerPolicyVO"/>
+  <ViewUsage Name="CustomerPropertyVO1" ViewObjectName="com.example.pins.model.views.CustomerPropertyVO"/>
+  <ViewUsage Name="PolicySearchVO1" ViewObjectName="com.example.pins.model.views.PolicySearchVO"/>
+  <ViewUsage Name="PolicyEventVO1" ViewObjectName="com.example.pins.model.views.PolicyEventVO"/>
+  <ViewUsage Name="DocumentVO1" ViewObjectName="com.example.pins.model.views.DocumentVO"/>
+  <ViewUsage Name="LetterVO1" ViewObjectName="com.example.pins.model.views.LetterVO"/>
+  <ViewUsage Name="ClaimSearchVO1" ViewObjectName="com.example.pins.model.views.ClaimSearchVO"/>
+  <ViewUsage Name="RecoveryVO1" ViewObjectName="com.example.pins.model.views.RecoveryVO"/>
+  <ViewUsage Name="InvoiceSearchVO1" ViewObjectName="com.example.pins.model.views.InvoiceSearchVO"/>
+  <ViewUsage Name="InstallmentVO1" ViewObjectName="com.example.pins.model.views.InstallmentVO"/>
+  <ViewUsage Name="RefundVO1" ViewObjectName="com.example.pins.model.views.RefundVO"/>
+  <ViewUsage Name="CommissionVO1" ViewObjectName="com.example.pins.model.views.CommissionVO"/>
+  <ViewUsage Name="LedgerBalanceVO1" ViewObjectName="com.example.pins.model.views.LedgerBalanceVO"/>
+  <ViewUsage Name="LedgerEntryVO1" ViewObjectName="com.example.pins.model.views.LedgerEntryVO"/>
+  <ViewUsage Name="TreatyVO1" ViewObjectName="com.example.pins.model.views.TreatyVO"/>
+  <ViewUsage Name="CessionVO1" ViewObjectName="com.example.pins.model.views.CessionVO"/>
+  <ViewUsage Name="MoratoriumVO1" ViewObjectName="com.example.pins.model.views.MoratoriumVO"/>
+  <ViewUsage Name="UserVO1" ViewObjectName="com.example.pins.model.views.UserVO"/>
+  <ViewUsage Name="RolePermissionVO1" ViewObjectName="com.example.pins.model.views.RolePermissionVO"/>
+  <ViewUsage Name="ConfigVO1" ViewObjectName="com.example.pins.model.views.ConfigVO"/>
+  <ViewUsage Name="JobRunVO1" ViewObjectName="com.example.pins.model.views.JobRunVO"/>
+  <ViewUsage Name="AuditVO1" ViewObjectName="com.example.pins.model.views.AuditVO"/>
+  <ViewUsage Name="TaskVO1" ViewObjectName="com.example.pins.model.views.TaskVO"/>
+  <ViewUsage Name="NotificationVO1" ViewObjectName="com.example.pins.model.views.NotificationVO"/>
+  <ViewUsage Name="DashboardKpiVO1" ViewObjectName="com.example.pins.model.views.DashboardKpiVO"/>
+  <ClientInterface>
+    <Method Name="createCustomer" MethodName="createCustomer">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="name" Type="java.lang.String"/>
+      <Parameter Name="email" Type="java.lang.String"/>
+      <Parameter Name="phone" Type="java.lang.String"/>
+      <Parameter Name="dob" Type="java.util.Date"/>
+    </Method>
+    <Method Name="updateCustomer" MethodName="updateCustomer">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="customerId" Type="java.lang.String"/>
+      <Parameter Name="email" Type="java.lang.String"/>
+      <Parameter Name="phone" Type="java.lang.String"/>
+    </Method>
+    <Method Name="addProperty" MethodName="addProperty">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="customerId" Type="java.lang.String"/>
+      <Parameter Name="address" Type="java.lang.String"/>
+      <Parameter Name="city" Type="java.lang.String"/>
+      <Parameter Name="region" Type="java.lang.String"/>
+      <Parameter Name="yearBuilt" Type="java.lang.String"/>
+      <Parameter Name="construction" Type="java.lang.String"/>
+      <Parameter Name="replacementValue" Type="java.lang.String"/>
+      <Parameter Name="floodZone" Type="java.lang.Boolean"/>
+    </Method>
+    <Method Name="quote" MethodName="quote">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="propertyId" Type="java.lang.String"/>
+      <Parameter Name="sumInsured" Type="java.lang.String"/>
+      <Parameter Name="deductible" Type="java.lang.String"/>
+      <Parameter Name="effectiveDate" Type="java.util.Date"/>
+    </Method>
+    <Method Name="bindPolicy" MethodName="bindPolicy">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="policyId" Type="java.lang.String"/>
+    </Method>
+    <Method Name="activatePolicy" MethodName="activatePolicy">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="policyId" Type="java.lang.String"/>
+    </Method>
+    <Method Name="cancelPolicy" MethodName="cancelPolicy">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="policyId" Type="java.lang.String"/>
+      <Parameter Name="note" Type="java.lang.String"/>
+    </Method>
+    <Method Name="reinstatePolicy" MethodName="reinstatePolicy">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="policyId" Type="java.lang.String"/>
+      <Parameter Name="note" Type="java.lang.String"/>
+    </Method>
+    <Method Name="endorsePolicy" MethodName="endorsePolicy">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="policyId" Type="java.lang.String"/>
+      <Parameter Name="newSumInsured" Type="java.lang.String"/>
+    </Method>
+    <Method Name="renewPolicy" MethodName="renewPolicy">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="policyId" Type="java.lang.String"/>
+    </Method>
+    <Method Name="decideReferral" MethodName="decideReferral">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="policyId" Type="java.lang.String"/>
+      <Parameter Name="approve" Type="java.lang.Boolean"/>
+      <Parameter Name="note" Type="java.lang.String"/>
+    </Method>
+    <Method Name="generateLetter" MethodName="generateLetter">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="policyId" Type="java.lang.String"/>
+      <Parameter Name="templateCode" Type="java.lang.String"/>
+    </Method>
+    <Method Name="uploadDocument" MethodName="uploadDocument">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="policyId" Type="java.lang.String"/>
+      <Parameter Name="fileName" Type="java.lang.String"/>
+      <Parameter Name="contentType" Type="java.lang.String"/>
+      <Parameter Name="data" Type="byte[]"/>
+    </Method>
+    <Method Name="lodgeClaim" MethodName="lodgeClaim">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="policyId" Type="java.lang.String"/>
+      <Parameter Name="lossDate" Type="java.util.Date"/>
+      <Parameter Name="description" Type="java.lang.String"/>
+    </Method>
+    <Method Name="assignClaim" MethodName="assignClaim">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="claimId" Type="java.lang.String"/>
+      <Parameter Name="adjusterId" Type="java.lang.String"/>
+    </Method>
+    <Method Name="setReserve" MethodName="setReserve">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="claimId" Type="java.lang.String"/>
+      <Parameter Name="reserve" Type="java.lang.String"/>
+    </Method>
+    <Method Name="payClaim" MethodName="payClaim">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="claimId" Type="java.lang.String"/>
+      <Parameter Name="amount" Type="java.lang.String"/>
+    </Method>
+    <Method Name="settleClaim" MethodName="settleClaim">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="claimId" Type="java.lang.String"/>
+    </Method>
+    <Method Name="denyClaim" MethodName="denyClaim">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="claimId" Type="java.lang.String"/>
+    </Method>
+    <Method Name="closeClaim" MethodName="closeClaim">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="claimId" Type="java.lang.String"/>
+    </Method>
+    <Method Name="flagFraud" MethodName="flagFraud">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="claimId" Type="java.lang.String"/>
+    </Method>
+    <Method Name="openRecovery" MethodName="openRecovery">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="claimId" Type="java.lang.String"/>
+      <Parameter Name="kind" Type="java.lang.String"/>
+      <Parameter Name="amount" Type="java.lang.String"/>
+    </Method>
+    <Method Name="receiveRecovery" MethodName="receiveRecovery">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="recoveryId" Type="java.lang.String"/>
+      <Parameter Name="amount" Type="java.lang.String"/>
+    </Method>
+    <Method Name="payInvoice" MethodName="payInvoice">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="invoiceId" Type="java.lang.String"/>
+      <Parameter Name="amount" Type="java.lang.String"/>
+    </Method>
+    <Method Name="payInstallment" MethodName="payInstallment">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="installmentId" Type="java.lang.String"/>
+    </Method>
+    <Method Name="createPlan" MethodName="createPlan">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="invoiceId" Type="java.lang.String"/>
+      <Parameter Name="installments" Type="java.lang.String"/>
+    </Method>
+    <Method Name="requestRefund" MethodName="requestRefund">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="invoiceId" Type="java.lang.String"/>
+      <Parameter Name="amount" Type="java.lang.String"/>
+      <Parameter Name="note" Type="java.lang.String"/>
+    </Method>
+    <Method Name="decideRefund" MethodName="decideRefund">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="refundId" Type="java.lang.String"/>
+      <Parameter Name="approve" Type="java.lang.Boolean"/>
+    </Method>
+    <Method Name="accrueCommissions" MethodName="accrueCommissions">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+    </Method>
+    <Method Name="payCommission" MethodName="payCommission">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="commissionId" Type="java.lang.String"/>
+    </Method>
+    <Method Name="cedePolicy" MethodName="cedePolicy">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="policyId" Type="java.lang.String"/>
+      <Parameter Name="treatyId" Type="java.lang.String"/>
+    </Method>
+    <Method Name="addMoratorium" MethodName="addMoratorium">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="region" Type="java.lang.String"/>
+      <Parameter Name="startDate" Type="java.util.Date"/>
+      <Parameter Name="endDate" Type="java.util.Date"/>
+      <Parameter Name="note" Type="java.lang.String"/>
+    </Method>
+    <Method Name="createUser" MethodName="createUser">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="username" Type="java.lang.String"/>
+      <Parameter Name="role" Type="java.lang.String"/>
+    </Method>
+    <Method Name="setUserActive" MethodName="setUserActive">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="userId" Type="java.lang.String"/>
+      <Parameter Name="active" Type="java.lang.Boolean"/>
+    </Method>
+    <Method Name="saveConfig" MethodName="saveConfig">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="cfgKey" Type="java.lang.String"/>
+      <Parameter Name="cfgValue" Type="java.lang.String"/>
+    </Method>
+    <Method Name="resetPassword" MethodName="resetPassword">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="userId" Type="java.lang.String"/>
+      <Parameter Name="newPassword" Type="java.lang.String"/>
+    </Method>
+    <Method Name="changePassword" MethodName="changePassword">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="oldPassword" Type="java.lang.String"/>
+      <Parameter Name="newPassword" Type="java.lang.String"/>
+    </Method>
+    <Method Name="runJob" MethodName="runJob">
+      <Return Type="java.lang.String"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="jobName" Type="java.lang.String"/>
+    </Method>
+    <Method Name="completeTask" MethodName="completeTask">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="taskId" Type="java.lang.String"/>
+    </Method>
+    <Method Name="markNotificationRead" MethodName="markNotificationRead">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="notificationId" Type="java.lang.String"/>
+    </Method>
+    <Method Name="loadAdmin" MethodName="loadAdmin">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+    </Method>
+    <Method Name="loadCommissions" MethodName="loadCommissions">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+    </Method>
+    <Method Name="loadCustomerDetails" MethodName="loadCustomerDetails">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="customerId" Type="java.lang.String"/>
+    </Method>
+    <Method Name="loadDashboard" MethodName="loadDashboard">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+    </Method>
+    <Method Name="loadInstallments" MethodName="loadInstallments">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="planId" Type="java.lang.String"/>
+    </Method>
+    <Method Name="loadJobRuns" MethodName="loadJobRuns">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+    </Method>
+    <Method Name="loadLedgerEntries" MethodName="loadLedgerEntries">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="refType" Type="java.lang.String"/>
+      <Parameter Name="refId" Type="java.lang.String"/>
+    </Method>
+    <Method Name="loadPolicyDetails" MethodName="loadPolicyDetails">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="policyId" Type="java.lang.String"/>
+    </Method>
+    <Method Name="loadRecoveries" MethodName="loadRecoveries">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+    </Method>
+    <Method Name="loadRefunds" MethodName="loadRefunds">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+    </Method>
+    <Method Name="loadReinsurance" MethodName="loadReinsurance">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+    </Method>
+    <Method Name="loadTrialBalance" MethodName="loadTrialBalance">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+    </Method>
+    <Method Name="searchAudit" MethodName="searchAudit">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="entity" Type="java.lang.String"/>
+      <Parameter Name="outcome" Type="java.lang.String"/>
+    </Method>
+    <Method Name="searchClaims" MethodName="searchClaims">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="status" Type="java.lang.String"/>
+      <Parameter Name="fraudOnly" Type="java.lang.Boolean"/>
+    </Method>
+    <Method Name="searchCustomers" MethodName="searchCustomers">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="searchText" Type="java.lang.String"/>
+    </Method>
+    <Method Name="searchInvoices" MethodName="searchInvoices">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="status" Type="java.lang.String"/>
+    </Method>
+    <Method Name="searchPolicies" MethodName="searchPolicies">
+      <Return Type="void"/>
+      <Parameter Name="token" Type="java.lang.String"/>
+      <Parameter Name="status" Type="java.lang.String"/>
+      <Parameter Name="searchText" Type="java.lang.String"/>
+    </Method>
+  </ClientInterface>
+</AppModule>
+

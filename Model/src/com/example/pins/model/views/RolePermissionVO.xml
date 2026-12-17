@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="RolePermissionVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT role_code AS ROLE,
+       permission AS PERMISSION
+FROM pins_permission
+WHERE NVL(:Authorized,'N') = 'Y' AND 1 = 1
+ORDER BY role_code, permission]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="Role" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="ROLE" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Permission" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="PERMISSION" SQLType="VARCHAR"/>
+</ViewObject>
+

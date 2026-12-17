@@ -1,0 +1,13 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<!-- UNVERIFIED JDeveloper project file. Web content root: public_html. Depends on the Model project. -->
+<jpr:project xmlns:jpr="http://xmlns.oracle.com/ide/project" version="12.1.3.0.0">
+  <hash n="oracle.jdeveloper.model.JProjectContent">
+    <list n="javaContentSet"><url path="src/"/></list>
+    <value n="webContentRoot" v="public_html/"/>
+  </hash>
+  <list n="dependencies"><value v="../Model/Model.jpr"/></list>
+  <hash n="oracle.jdeveloper.model.JProjectLibraries">
+    <list n="libraries"><value v="ADF Faces Runtime 11"/><value v="ADF Controller Runtime"/><value v="ADF Page Flow Runtime"/><value v="JSF 2.0"/><value v="JSP Runtime"/></list>
+  </hash>
+  <hash n="oracle.jdeveloper.model.JProjectSettings"><value n="sourceLevel" v="1.7"/><value n="targetLevel" v="1.7"/></hash>
+</jpr:project>

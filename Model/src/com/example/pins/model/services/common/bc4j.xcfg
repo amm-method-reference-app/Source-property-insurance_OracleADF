@@ -1,0 +1,12 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<BC4JConfig version="11.1" xmlns="http://xmlns.oracle.com/bc4j/configuration">
+  <AppModuleConfigBag ApplicationName="com.example.pins.model.services.PinsAppModule">
+    <AppModuleConfig name="PinsAppModuleLocal" DeployPlatform="LOCAL" jbo.project="com.example.pins.model.Model"
+                     java.naming.factory.initial="oracle.jbo.common.JboInitialContextFactory"
+                     ApplicationName="com.example.pins.model.services.PinsAppModule">
+      <Database jbo.TypeMapEntries="Java"/>
+      <Security AppModuleJndiName="com.example.pins.model.services.PinsAppModule"/>
+      <Custom ns0:JDBCDataSource="java:comp/env/jdbc/pinsDS" xmlns:ns0="http://xmlns.oracle.com/bc4j/configuration"/>
+    </AppModuleConfig>
+  </AppModuleConfigBag>
+</BC4JConfig>

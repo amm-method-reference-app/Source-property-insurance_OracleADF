@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ant build for the plain-Java part of the Model project (rules, svc, am, tools) and its JUnit tests.
+     JDK 7 or 8, source/target 1.7. NOT RUN in this delivery.
+     Required jars (NOT bundled, licence/size): ojdbc7.jar (12.1.0.2 thin driver), junit-4.x.jar, hamcrest-core-1.3.jar in ${lib.dir}.
+     Deliberately excluded: com/example/pins/model/** (ADF Business Components implementation classes) and
+     ViewController/src (JSF/ADF beans). They need the JDeveloper ADF libraries and are built by JDeveloper / ojdeploy. -->
+<project name="pins-model" default="test" basedir=".">
+  <property name="lib.dir" value="lib"/>
+  <path id="cp"><fileset dir="${lib.dir}" includes="*.jar"/></path>
+  <target name="compile">
+    <mkdir dir="build/classes"/>
+    <javac srcdir="Model/src" destdir="build/classes" excludes="com/example/pins/model/**" source="1.7" target="1.7" includeantruntime="false" encoding="UTF-8" debug="true">
+      <classpath refid="cp"/>
+    </javac>
+    <javac srcdir="Model/test" destdir="build/classes" source="1.7" target="1.7" includeantruntime="false" encoding="UTF-8">
+      <classpath><path refid="cp"/><pathelement location="build/classes"/></classpath>
+    </javac>
+  </target>
+  <!-- Integration tests are skipped (JUnit Assume) unless -Dpins.config=... and PINS_DEMO_PASSWORD are provided. -->
+  <target name="test" depends="compile">
+    <junit printsummary="yes" haltonfailure="no" failureproperty="tests.failed" fork="yes">
+      <sysproperty key="pins.config" value="${pins.config}"/>
+      <classpath><path refid="cp"/><pathelement location="build/classes"/></classpath>
+      <formatter type="plain" usefile="true"/>
+      <batchtest todir="build"><fileset dir="Model/test" includes="**/*Test.java"/></batchtest>
+    </junit>
+    <fail if="tests.failed" message="Tests failed, see build/*.txt"/>
+  </target>
+</project>

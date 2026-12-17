@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<adf-config xmlns="http://xmlns.oracle.com/adf/config">
+  <adf-controller-config xmlns="http://xmlns.oracle.com/adf/controller/config">
+    <enable-implicit-savepoints>false</enable-implicit-savepoints>
+  </adf-controller-config>
+  <adf-adfm-config xmlns="http://xmlns.oracle.com/adfm/config">
+    <defaults rowLimit="200"/>
+  </adf-adfm-config>
+</adf-config>

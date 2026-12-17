@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ViewObject xmlns="http://xmlns.oracle.com/bc4j" Name="LedgerEntryVO" Version="12.1.3.0.0" BindingStyle="OracleName" CustomQuery="true" PageIterMode="Full" UseGlueCode="false">
+  <SQLQuery><![CDATA[SELECT TO_CHAR(journal_id) AS JOURNALID,
+       account AS ACCOUNT,
+       TO_CHAR(debit/100,'FM999999999990.00') AS DEBIT,
+       TO_CHAR(credit/100,'FM999999999990.00') AS CREDIT,
+       NVL(memo,' ') AS MEMO
+FROM pins_ledger
+WHERE NVL(:Authorized,'N') = 'Y' AND ref_type = :RefType AND ref_id = TO_NUMBER(:RefId)
+ORDER BY entry_id]]></SQLQuery>
+  <Variable Name="Authorized" Kind="where" Type="java.lang.String"/>
+  <Variable Name="RefType" Kind="where" Type="java.lang.String"/>
+  <Variable Name="RefId" Kind="where" Type="java.lang.String"/>
+  <ViewAttribute Name="JournalId" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="JOURNALID" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Account" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="ACCOUNT" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Debit" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="DEBIT" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Credit" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="CREDIT" SQLType="VARCHAR"/>
+  <ViewAttribute Name="Memo" IsUpdateable="false" IsPersistent="false" PrecisionRule="true" Precision="4000" Type="java.lang.String" ColumnType="VARCHAR2" AliasName="MEMO" SQLType="VARCHAR"/>
+</ViewObject>
+

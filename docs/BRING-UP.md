@@ -1,0 +1,15 @@
+# Bring-up guide (ordered; **none of it has been run**)
+
+1. **Environment.** Oracle JDK 8 (1.8.0_191+) or 7 (1.7.0_201+); Oracle Database 11.2.0.3+ or 12.1+ (**not XE**); JDeveloper 12.1.3 and WebLogic 12.1.3 with the ADF runtime, from Oracle's official downloads (licence terms apply; nothing proprietary is in this repository). Run `scripts\check-env.ps1`.
+2. **Database.** Create a local-only demo schema (for example `PINS_DEMO`). As that user in SQL*Plus run `db\01_schema.sql`, then `db\02_seed.sql` (it refuses a database without the demo marker and a non-empty target), then `db\count-seed.sql` and compare with `docs/modernization/DATA_MODEL.md`. Expect to fix first-run PL/SQL syntax errors: the scripts were never executed.
+3. **Secrets in the shell only.** `PINS_DB_URL` (must contain localhost or 127.0.0.1), `PINS_DB_USER`, `PINS_DB_PASSWORD`, `PINS_DEMO_PASSWORD` (10+ characters, letters and digits). Copy `config\pins.properties.template` to `config\pins.properties` (git-ignored) if you prefer a file for the URL and user.
+3b. **Static checks (no JDK needed).** `python -I tools/qa/static-check.py`, `python -I tools/qa/java-xref.py`, `python -I tools/qa/role-matrix.py --strict`.
+4. **Pure tests first.** Put `ojdbc7.jar`, `junit-4.x.jar`, `hamcrest-core-1.3.jar` in `lib\` (git-ignored). `scripts\build-and-test.ps1` compiles `Model/src` (without the ADF BC package) and `Model/test` and runs all tests; integration tests skip without a database. Fix compile errors before anything else.
+5. **Provision users.** `java -cp build\classes;lib\ojdbc7.jar com.example.pins.tools.ProvisionUsers config\pins.properties` sets hashed demo passwords from `PINS_DEMO_PASSWORD` for seeded users without one (`demo01`..`demo12`; `demo05` is ADMIN). Then `scripts\build-and-test.ps1 -Config config\pins.properties` runs the integration tests.
+6. **JDeveloper.** Open `PinsApp.jws`. If the hand-written workspace or project files do not load, create an ADF Fusion Web Application, add the `Model` and `ViewController` source paths and copy the files. Expect to correct: view-object XML, `adfm.xml`, `web.xml` filters, `weblogic.xml` library reference (see `KNOWN_LIMITATIONS.md` section 2). Create the data source `jdbc/pinsDS` (see `config/weblogic-datasource.md`). Set `-Dpins.config=<path>` only if you run without JNDI. Run `login.jspx`.
+7. **Scheduling.** Either set `-Dpins.jobs.intervalMinutes=<n>` plus `PINS_BATCH_USER` and `PINS_BATCH_PASSWORD` for the in-process scheduler, or run `com.example.pins.tools.JobRunner <config> <JOB>` from an OS scheduler. Jobs: EXPIRE_POLICIES, MARK_OVERDUE, RENEWAL_QUOTES, FRAUD_SCAN, RESERVE_SWEEP, LEDGER_CHECK. Use a user with `JOB_RUN` (ADMIN).
+8. **Reset.** `sqlplus ... @db\03_reset.sql` and type `DELETE PINS DEMO DATA` when asked; then re-seed.
+9. **Report back** the first real error output from each step; the source has never met a compiler.
+
+## Ports (configured, not observed)
+Browser to WebLogic HTTP 7001 (default); WebLogic to the Oracle listener 1521 on localhost. No other ports; no outbound calls.
